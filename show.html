@@ -33,6 +33,14 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:18px/1.4 Jo
 .semvid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;background:#000;padding:20px}
 .semvid h2{font-family:Cinzel,serif;color:var(--gold);margin:0;font-size:clamp(1.6rem,5vmin,3rem)}
 #barra{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:50;display:flex;gap:8px;align-items:center;background:#000d;border:1px solid #f7c94860;border-radius:999px;padding:6px 8px;transition:opacity .4s;max-width:96vw}
+#cron{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#2a1806f2,#000f);text-align:center;transition:all .5s}
+#cron .cr-t{font:700 clamp(1.6rem,4vw,3.4rem) Cinzel,serif;color:#f7c948;letter-spacing:.08em;margin-bottom:1vh;text-shadow:0 0 30px #f7c94860}
+#cron .cr-n{font:900 clamp(8rem,30vw,26rem) Jost,sans-serif;line-height:1;color:#fff6dc;font-variant-numeric:tabular-nums;text-shadow:0 0 50px #f7c94880,0 0 120px #f7c94840}
+#cron.ult .cr-n{color:#ff7a5c;animation:crp 1s infinite}
+#cron.fim .cr-n{font-size:clamp(4rem,12vw,10rem);color:#f7c948}
+#cron.canto{inset:auto 20px 20px auto;background:#000d;border:2px solid #f7c948;border-radius:22px;padding:10px 26px}
+#cron.canto .cr-t{font-size:1.1rem;margin:0}#cron.canto .cr-n{font-size:clamp(3rem,7vw,5.5rem)}#cron.canto.fim .cr-n{font-size:2.4rem}
+@keyframes crp{50%{transform:scale(1.06)}}
 #barra.some{opacity:0;pointer-events:none}
 #barra button{min-height:42px;padding:6px 14px;border-radius:999px;border:1px solid #f7c94870;background:#1a0f06;color:var(--gold2);font:700 .95rem Jost,sans-serif;cursor:pointer;white-space:nowrap}
 #barra .nm{padding:0 8px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
@@ -66,6 +74,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:18px/1.4 Jo
   <p style="text-align:right;margin:14px 0 0"><button class="pri" type="button" id="pOk">Pronto</button></p>
 </div></div>
 <div id="aviso" hidden></div>
+<div id="cron" hidden><div class="cr-t" id="crT"></div><div class="cr-n" id="crN">0:00</div></div>
 <div class="login" id="login" hidden><img src="arte/logo.png" alt="" style="width:80px"><b style="font-family:Cinzel,serif;color:#f7c948;font-size:1.4rem">Telão da Noite de Gala</b><p>Senha do administrador</p><input id="lp" type="password" autocomplete="off"><button id="lg" type="button">Entrar</button><p id="le" style="color:#ff8a8a"></p></div>
 <script>
 {
@@ -98,6 +107,7 @@ function mostra(i){
 async function vaiPara(i,avisa){if(i<0||i>=E.length)return;mostra(i);mudouLocal=Date.now();if(avisa)try{await rpc('adm_show_set',{p_pass:PASS,p_etapa:i,p_cmd:null})}catch(e){aviso('⚠️ '+e.message)}}
 function tecla(k){
   if(typeof k==='string'&&k.startsWith('som|')){somCmd(k.slice(4));return}
+  if(typeof k==='string'&&k.startsWith('cron|')){cronCmd(k.slice(5));return}
   const x=E[ETAPA];if(!x)return;
   if(x.tipo==='video'){if(!vidEl)return;
     if(k==='play'){toca()}
@@ -144,6 +154,20 @@ async function baixaVideos(){if(BAIX)return;BAIX=true;let L={};try{L=await rpc('
     const au=/^(mus|efx):/.test(id);if(SRVV[id])URL.revokeObjectURL(SRVV[id]);
     SRVV[id]=URL.createObjectURL(new Blob(ps,{type:au?'audio/mpeg':'video/mp4'}));SIG[id]=sg;if(!au&&E[ETAPA]&&E[ETAPA].id===id&&!VIDS[id]){const k=ETAPA;ETAPA=-1;mostra(k)}}catch(e){}}
   aviso('');BAIX=false;try{slots()}catch(e){}}
+/* ---- contagem regressiva ---- */
+let CR={fim:0,rest:0,pausa:false,t:null,ult:-1};let ACX=null;
+function bip(f,d){try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();const o=ACX.createOscillator(),g=ACX.createGain();o.frequency.value=f;o.connect(g);g.connect(ACX.destination);g.gain.setValueAtTime(.25,ACX.currentTime);g.gain.exponentialRampToValueAtTime(.001,ACX.currentTime+d);o.start();o.stop(ACX.currentTime+d)}catch(e){}}
+const mmss=n=>{n=Math.max(0,Math.ceil(n));const h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
+function crTick(){const c=$('#cron');const r=CR.pausa?CR.rest:(CR.fim-Date.now())/1000;
+  if(r<=0){c.classList.remove('ult');c.classList.add('fim');$('#crN').textContent='⏰ Tempo!';clearInterval(CR.t);CR.t=null;if(CR.ult!==0){CR.ult=0;bip(660,.25);setTimeout(()=>bip(880,.25),280);setTimeout(()=>bip(1320,.9),560)}return}
+  $('#crN').textContent=mmss(r);c.classList.toggle('ult',r<=10);const s=Math.ceil(r);if(s<=5&&s!==CR.ult&&!CR.pausa){CR.ult=s;bip(990,.12)}}
+function cronCmd(k){const [op,a,b]=k.split('|');const c=$('#cron');
+  if(op==='ini'){CR.fim=Date.now()+(+a)*1000;CR.pausa=false;CR.ult=-1;$('#crT').textContent=b?decodeURIComponent(b):'';c.classList.remove('fim','ult');c.hidden=false;clearInterval(CR.t);CR.t=setInterval(crTick,200);crTick()}
+  else if(op==='pausa'&&!CR.pausa&&CR.t){CR.rest=(CR.fim-Date.now())/1000;CR.pausa=true;crTick()}
+  else if(op==='cont'&&CR.pausa){CR.fim=Date.now()+CR.rest*1000;CR.pausa=false;crTick()}
+  else if(op==='mais'){if(c.hidden)return;if(!CR.t){CR.fim=Date.now()+(+a)*1000;CR.pausa=false;CR.ult=-1;c.classList.remove('fim');CR.t=setInterval(crTick,200)}else if(CR.pausa)CR.rest+=+a;else CR.fim+=(+a)*1000;crTick()}
+  else if(op==='canto')c.classList.toggle('canto',a==='1');
+  else if(op==='tira'){c.hidden=true;clearInterval(CR.t);CR.t=null}}
 /* ---- trilhas (uma por vez) e efeitos (por cima) ---- */
 let MUSA=null,MUSV=1,FADE=null;
 const somUrl=id=>id==='mus:app'?'arte/musica.mp3':SRVV[id];
