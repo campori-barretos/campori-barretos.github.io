@@ -33,6 +33,15 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:18px/1.4 Jo
 .semvid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;background:#000;padding:20px}
 .semvid h2{font-family:Cinzel,serif;color:var(--gold);margin:0;font-size:clamp(1.6rem,5vmin,3rem)}
 #barra{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:50;display:flex;gap:8px;align-items:center;background:#000d;border:1px solid #f7c94860;border-radius:999px;padding:6px 8px;transition:opacity .4s;max-width:96vw}
+#sorteio{position:fixed;inset:0;z-index:72;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#2a1806f5,#000);text-align:center;padding:4vh 4vw;overflow:hidden}
+#sorteio .so-t{font:700 clamp(1.6rem,4.2vw,3.4rem) Cinzel,serif;color:#f7c948;letter-spacing:.08em;margin-bottom:3vh;text-shadow:0 0 30px #f7c94860}
+#sorteio .so-n{font:800 clamp(2.6rem,8vw,7.5rem) Jost,sans-serif;color:#fff6dc;line-height:1.1;max-width:92vw;text-shadow:0 0 40px #f7c94870}
+#sorteio.giro .so-n{opacity:.85;filter:blur(.5px)}
+#sorteio.fim .so-n{color:#f7c948;animation:soPop .7s cubic-bezier(.2,1.6,.4,1)}
+#sorteio .so-c{position:absolute;inset:0;pointer-events:none}
+#sorteio .so-c span{position:absolute;top:-8vh;font-size:clamp(1.6rem,3.5vw,3rem);animation:soCai linear forwards}
+@keyframes soPop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+@keyframes soCai{to{transform:translateY(120vh) rotate(540deg)}}
 #cron{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#2a1806f2,#000f);text-align:center;transition:all .5s}
 #cron .cr-t{font:700 clamp(1.6rem,4vw,3.4rem) Cinzel,serif;color:#f7c948;letter-spacing:.08em;margin-bottom:1vh;text-shadow:0 0 30px #f7c94860}
 #cron .cr-n{font:900 clamp(8rem,30vw,26rem) Jost,sans-serif;line-height:1;color:#fff6dc;font-variant-numeric:tabular-nums;text-shadow:0 0 50px #f7c94880,0 0 120px #f7c94840}
@@ -74,6 +83,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:18px/1.4 Jo
   <p style="text-align:right;margin:14px 0 0"><button class="pri" type="button" id="pOk">Pronto</button></p>
 </div></div>
 <div id="aviso" hidden></div>
+<div id="sorteio" hidden><div class="so-t" id="soT">🎲 Sorteio</div><div class="so-n" id="soN"></div><div class="so-c" id="soC"></div></div>
 <div id="cron" hidden><div class="cr-t" id="crT"></div><div class="cr-n" id="crN">0:00</div></div>
 <div class="login" id="login" hidden><img src="arte/logo.png" alt="" style="width:80px"><b style="font-family:Cinzel,serif;color:#f7c948;font-size:1.4rem">Telão da Noite de Gala</b><p>Senha do administrador</p><input id="lp" type="password" autocomplete="off"><button id="lg" type="button">Entrar</button><p id="le" style="color:#ff8a8a"></p></div>
 <script>
@@ -108,6 +118,7 @@ async function vaiPara(i,avisa){if(i<0||i>=E.length)return;mostra(i);mudouLocal=
 function tecla(k){
   if(typeof k==='string'&&k.startsWith('som|')){somCmd(k.slice(4));return}
   if(typeof k==='string'&&k.startsWith('cron|')){cronCmd(k.slice(5));return}
+  if(typeof k==='string'&&k.startsWith('sort|')){sortCmd(k.slice(5));return}
   const x=E[ETAPA];if(!x)return;
   if(x.tipo==='video'){if(!vidEl)return;
     if(k==='play'){toca()}
@@ -168,6 +179,16 @@ function cronCmd(k){const [op,a,b]=k.split('|');const c=$('#cron');
   else if(op==='mais'){if(c.hidden)return;if(!CR.t){CR.fim=Date.now()+(+a)*1000;CR.pausa=false;CR.ult=-1;c.classList.remove('fim');CR.t=setInterval(crTick,200)}else if(CR.pausa)CR.rest+=+a;else CR.fim+=(+a)*1000;crTick()}
   else if(op==='canto')c.classList.toggle('canto',a==='1');
   else if(op==='tira'){c.hidden=true;clearInterval(CR.t);CR.t=null}}
+/* ---- sorteio ---- */
+let SOT=null;
+function sortCmd(k){const el=$('#sorteio');clearTimeout(SOT);if(k==='x'){el.hidden=true;return}
+  let d;try{d=JSON.parse(decodeURIComponent(k))}catch(e){return}
+  $('#soT').textContent=d.t?'🎲 '+d.t:'🎲 Sorteio';$('#soC').innerHTML='';el.classList.remove('fim');el.classList.add('giro');el.hidden=false;
+  const dec=(d.d&&d.d.length?d.d:[d.g]);let i=0,dl=60;const t0=Date.now();
+  const passo=()=>{if(Date.now()-t0<4200){$('#soN').textContent=dec[i++%dec.length];bip(500+Math.random()*300,.04);dl=Math.min(420,dl*1.09);SOT=setTimeout(passo,dl)}
+    else{$('#soN').textContent=d.g;el.classList.remove('giro');el.classList.add('fim');bip(660,.2);setTimeout(()=>bip(880,.2),200);setTimeout(()=>bip(1320,.8),400);
+      const c=$('#soC');const E=['🎉','✨','🎊','⭐','🏆'];for(let j=0;j<40;j++){const s=document.createElement('span');s.textContent=E[j%E.length];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2.5+Math.random()*2.5)+'s';s.style.animationDelay=(Math.random()*1.2)+'s';c.appendChild(s)}}};
+  passo()}
 /* ---- trilhas (uma por vez) e efeitos (por cima) ---- */
 let MUSA=null,MUSV=1,FADE=null;
 const somUrl=id=>id==='mus:app'?'arte/musica.mp3':SRVV[id];
