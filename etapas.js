@@ -1,7 +1,6 @@
 /* Ordem do telão na Noite de Gala (segue o roteiro). Usado pelo telão (show.html) e pelo controle no admin. */
 window.ETAPAS=[
  {id:'espera',h:'18:00',t:'Chegada (tela de espera)',tipo:'slide',e:'🎩',titulo:'Noite de Gala',sub:'Destaques do Ano 2026 · Clube Excelência da Criação'},
- {id:'v_abertura',h:'18:30',t:'Vídeo de abertura',tipo:'video'},
  {id:'boasvindas',h:'18:35',t:'Boas-vindas',tipo:'slide',e:'🎤',titulo:'Bem-vindos!',sub:'Que noite especial vamos viver juntos'},
  {id:'cb',h:'18:40',t:'Classe Bíblica',tipo:'pagina',src:'revelar.html#cb',ctl:'seq'},
  {id:'v_desb',h:'18:50',t:'Vídeo dos desbravadores',tipo:'video'},
