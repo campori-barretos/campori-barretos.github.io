@@ -902,6 +902,10 @@ function audSVG(){return ''}
   (function loop(){if(!document.hidden){x.clearRect(0,0,W,H);P.forEach(p=>{p.y+=p.vy;p.t+=.01;p.x+=p.vx+Math.sin(p.t)*.1;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}x.fillStyle='rgba(255,229,138,'+(p.a*(.6+.4*Math.sin(p.t*3)))+')';x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill()})}requestAnimationFrame(loop)})();
 })();
 (function(){try{const im=new Image();im.onload=()=>document.body.classList.add('fundoimg');im.src='arte/fundo-oscar.jpg'}catch(e){}})();
+/* abre telão/revelações sempre numa janela nova (antes reaproveitava a janela antiga e parecia não abrir) */
+document.addEventListener('click',e=>{const a=e.target.closest('a[target]');if(!a)return;const t=a.getAttribute('target');if(!t||t==='_blank'||t==='_self'||t==='_top'||t==='_parent')return;
+  let u;try{u=new URL(a.href,location.href)}catch(er){return}if(u.origin!==location.origin)return;
+  e.preventDefault();const w=window.open(u.href,'_blank');if(w){try{const p=sessionStorage.getItem('adm');if(p)w.sessionStorage.setItem('adm',p)}catch(er){}try{w.focus()}catch(er){}}else location.href=u.href},true);
 boot();
 </script>
 </body>
