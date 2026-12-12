@@ -134,7 +134,8 @@ async function abreUn(p){if(ocupado||ABER[p]||!porPos(p))return;const el=documen
   el.innerHTML=`<div class="lp">${p}º</div><img class="tb" src="arte/tambor.png" alt="">`;const ms=p===1?3000:p<=3?2200:1400;tambor(ms);await new Promise(r=>setTimeout(r,ms));
   ABER[p]=true;el.outerHTML=cartao(p,p<=3?'p'+p:'');tom(660,.25);setTimeout(()=>tom(880,.35),180);confete(p===1?320:p<=3?180:90);ocupado=false}
 document.addEventListener('click',e=>{if(!(QUAL==='un'||QUAL==='bb'))return;const c=e.target.closest('.uc[data-p]');if(c)abreUn(+c.dataset.p)});
-async function carrega(p){const d=await rpc('adm_gala_segredos',{p_pass:p});L=(d[QUAL]||[]).filter(x=>x&&x[1]&&!/a definir/i.test(x[1]));if(!L.length)throw new Error('Ainda não há resultados para mostrar.');I=-1;if((QUAL==='un'||QUAL==='bb')){FASE=0;ABER={};telaUn()}else capa()}
+const MIL=()=>{try{return localStorage.getItem('pontosMilhoes')==='1'}catch(e){return false}};
+async function carrega(p){const d=await rpc('adm_gala_segredos',{p_pass:p});L=(d[QUAL]||[]).filter(x=>x&&x[1]&&!/a definir/i.test(x[1]));if(QUAL==='un'&&MIL())L=L.map(x=>[String(x[0]).replace(/([\d.]+)(\s*pts)/,(m,n,t)=>(parseInt(n.replace(/\./g,''),10)*1000).toLocaleString('pt-BR')+t),x[1]]);if(!L.length)throw new Error('Ainda não há resultados para mostrar.');I=-1;if((QUAL==='un'||QUAL==='bb')){FASE=0;ABER={};telaUn()}else capa()}
 let PASS=null;try{PASS=sessionStorage.getItem('adm')}catch(e){}
 const pedir=(msg)=>{$('#login').hidden=false;$('#le').textContent=msg||'';$('#lp').focus()};
 $('#lg').onclick=async()=>{const p=$('#lp').value;try{await carrega(p);try{sessionStorage.setItem('adm',p)}catch(e){}$('#login').hidden=true}catch(e){$('#le').textContent=e.message}};

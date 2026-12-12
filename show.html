@@ -119,6 +119,7 @@ function tecla(k){
   if(typeof k==='string'&&k.startsWith('som|')){somCmd(k.slice(4));return}
   if(typeof k==='string'&&k.startsWith('cron|')){cronCmd(k.slice(5));return}
   if(typeof k==='string'&&k.startsWith('sort|')){sortCmd(k.slice(5));return}
+  if(typeof k==='string'&&k.startsWith('milhoes|')){try{localStorage.setItem('pontosMilhoes',k.slice(8)==='1'?'1':'0')}catch(e){}const x=E[ETAPA];if(x&&x.id==='un'&&ifr){try{ifr.contentWindow.location.reload()}catch(e){}}return}
   const x=E[ETAPA];if(!x)return;
   if(x.tipo==='video'){if(!vidEl)return;
     if(k==='play'){toca()}
