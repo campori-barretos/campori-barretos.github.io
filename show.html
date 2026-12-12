@@ -175,6 +175,8 @@ function musVol(){if(MUSA)MUSA.volume=Math.max(0,Math.min(1,MUSV*(vidEl&&!vidEl.
 function musPara(ms){const a=MUSA;MUSA=null;if(!a)return;clearInterval(FADE);const v0=a.volume,t0=Date.now();FADE=setInterval(()=>{const f=1-(Date.now()-t0)/(ms||1500);if(f<=0){a.pause();clearInterval(FADE)}else a.volume=v0*f},60)}
 function somCmd(k){const [tp,id,op]=k.split('|');
   if(tp==='parar'){musPara(1500);return}
+  if(tp==='pausa'){if(MUSA)MUSA.pause();return}
+  if(tp==='cont'){if(MUSA)MUSA.play().catch(()=>aviso('🔇 Clique uma vez no telão para liberar o som'));return}
   if(tp==='vol'){MUSV=+id;musVol();return}
   const u=somUrl(id);if(!u){aviso('⚠️ Esse som ainda está carregando. Tente de novo em alguns segundos.');setTimeout(()=>aviso(''),4000);return}
   if(tp==='mus'){if(MUSA){const a=MUSA;MUSA=null;clearInterval(FADE);a.pause()}const a=new Audio(u);a.loop=op==='loop';MUSA=a;musVol();a.play().catch(()=>aviso('🔇 Clique uma vez no telão para liberar o som'));a.onended=()=>{if(MUSA===a)MUSA=null};return}
