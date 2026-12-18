@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campori Ômega</title>
+<meta name="claude:search" content="App de celular com a programação de um clube de desbravadores no VI Campori Sul-Americano, Edição Ômega, em Barretos. Mostra o que está acontecendo agora, a agenda dia a dia com horários e locais, prazos antes da viagem, horários dos serviços do parque e uma lista de checagem da pasta de segurança. Também traz o lote de acampamento do clube, os pontos bônus e as regras do evento. Visual preto e laranja, estilo agenda de evento.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ef,#0d0d0d);--card:light-dark(#fff,#1a1a1a);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e4ded6,#2b2b2b);--or:#ff6a00;--ord:light-dark(#c24e00,#ff8a33);--blk:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blk);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:var(--or);opacity:.9}
+.logos{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.lc{width:min(62%,300px);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.logos{justify-content:space-between}
+.clube{width:min(34%,150px);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.top .wrap{position:relative;z-index:1}
+.tag{display:inline-block;background:var(--or);color:#111;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px}
+.top h1{font-size:44px;font-weight:800;margin:12px 0 4px;max-width:12ch}
+.top p{margin:0;color:#cfcfcf;font-size:15px}
+.now{margin-top:18px;background:#1f1f1f;border:1px solid #333;border-left:6px solid var(--or);border-radius:14px;padding:14px 16px}
+.now small{color:var(--or);font-weight:700;font-size:13px}
+.now b{display:block;font-size:19px;margin:2px 0}
+.now span{color:#cfcfcf;font-size:14px}
+.cd{display:flex;gap:8px;margin-top:12px}
+.cd div{flex:1;background:#fff;color:#111;border-radius:10px;text-align:center;padding:6px 0}
+.cd strong{display:block;font:800 26px/1 "Saira Condensed",sans-serif}
+.inst{margin-top:14px;min-height:44px;border:0;border-radius:12px;background:var(--or);color:#111;font-weight:700;padding:0 18px}
+.cd em{font-style:normal;font-size:12px;color:#555}
+</style>
+<header class="top"><div class="wrap">
+  <div class="logos">
+    <img src="logo.webp" alt="VI Campori Sul-Americano · Sempre Desbravador · Barretos 2027" class="lc">
+    <img src="brasao.webp" alt="Brasão do Clube Excelência da Criação, Lapa-PR" class="clube">
+  </div>
+  <span class="tag">Edição Ômega · 12 a 17 jan 2027</span>
+  <h1>VI Campori DSA · Barretos</h1>
+  <p>Clube Excelência da Criação · Associação Sul Paranaense · USB · Lote ASP-50</p>
+  <div class="now" id="now"><small>Carregando…</small></div>
+  <div class="cd" id="cd" hidden></div>
+</div></header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;padding-block:8px}
+nav button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;font-weight:700;font-size:12.5px;color:var(--mut);padding:0 1px}
+nav button[aria-selected=true]{background:var(--or);color:#111}
+</style>
+<nav><div class="wrap" role="tablist">
+  <button role="tab" data-v="agenda" aria-selected="true">Agenda</button>
+  <button role="tab" data-v="prazos">Prazos</button>
+  <button role="tab" data-v="servicos">Serviços</button>
+  <button role="tab" data-v="clube">Clube</button>
+  <button role="tab" data-v="mapas">Mapas</button>
+  <button role="tab" data-v="arquivos">Arquivos</button>
+</div></nav>
+
+<style>
+main{padding:16px 0 40px}
+.view[hidden]{display:none}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -16px;padding-inline:16px}
+.days button{flex:none;scroll-snap-align:start;width:64px;min-height:64px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 0}
+.days button small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.days button b{font:800 26px/1 "Saira Condensed",sans-serif}
+.days button[aria-pressed=true]{background:var(--blk);color:#fff;border-color:var(--blk)}
+.days button[aria-pressed=true] small{color:var(--or)}
+.days button.hoje{box-shadow:inset 0 -4px 0 var(--or)}
+.dh{margin:18px 0 10px;font-size:28px;font-weight:800}
+.dh span{display:block;font:600 14px/1.4 Inter,sans-serif;color:var(--mut);margin-top:4px}
+.ev{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.ev time{font:800 21px/1.1 "Saira Condensed",sans-serif;color:var(--ord)}
+.ev time small{display:block;font:600 12px Inter,sans-serif;color:var(--mut)}
+.ev h3{font:700 16px/1.3 Inter,sans-serif}
+.ev p{margin:3px 0 0;font-size:14px;color:var(--mut)}
+.ev .loc{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+.ev.key{background:var(--card);border:2px solid var(--or);border-radius:14px;padding:12px;margin:6px 0}
+.ev.key+.ev{border-top:0}
+.ev.past{opacity:.45}
+.ev.live{box-shadow:inset 4px 0 0 var(--or);padding-left:10px}
+.nota{font-size:13px;color:var(--mut);margin-top:16px}
+</style>
+<main class="wrap">
+<section class="view" id="v-agenda">
+  <div class="days" id="days"></div>
+  <div id="dia"></div>
+  <p class="nota">Horários de Brasília, conforme o Boletim Oficial nº 03/2026 (13/12/2026). Cultos às 7h30 e programas da noite às 20h são o horário geral do boletim; a programação completa sai no app oficial do Campori. Em caso de mudança, vale o aviso mais recente.</p>
+</section>
+
+<style>
+.list{display:grid;gap:10px;margin-top:6px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.it h3{font:700 16px/1.3 Inter,sans-serif}
+.it p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.it .d{font:800 20px/1 "Saira Condensed",sans-serif;color:var(--ord)}
+.it.done{opacity:.5}
+.sec{font-size:26px;font-weight:800;margin:20px 0 8px}
+.sec:first-child{margin-top:4px}
+.hr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.hr b{white-space:nowrap}
+</style>
+<section class="view" id="v-prazos" hidden>
+  <h2 class="sec">Antes da viagem</h2>
+  <div class="list" id="prazos"></div>
+  <h2 class="sec">Levar na bagagem</h2>
+  <div class="list">
+    <div class="it"><h3>Bíblias em português para Angola</h3><p>Pelo menos 1 por desbravador (nova ou usada, completa). Clube que entrega o mesmo número de Bíblias que de inscritos ganha 100 pontos; menos que isso, 50. Entrega no Berrantão.</p></div>
+    <div class="it"><h3>Livros missionários e kits de higiene</h3><p>Separados antes da viagem; entregues na chegada, na tenda da União.</p></div>
+    <div class="it"><h3>Caixa de primeiros socorros</h3><p>Vale 10 pontos na inspeção.</p></div>
+    <div class="it"><h3>Extintor de pó</h3><p>Fica instalado na cozinha do clube (inspeção mudou para a cozinha).</p></div>
+    <div class="it"><h3>Rádio FM com fone</h3><p>Para quem precisar da tradução simultânea.</p></div>
+    <div class="it"><h3>Etiquetas em tudo</h3><p>Nome, clube e telefone em mochilas, garrafas e pertences.</p></div>
+    <div class="it"><h3>Documento com foto</h3><p>Todos os participantes: original ou cópia autenticada.</p></div>
+  </div>
+</section>
+
+<section class="view" id="v-servicos" hidden>
+  <h2 class="sec">Horários no parque</h2>
+  <div class="it">
+    <h3>Mercado do Campori</h3>
+    <div class="hr"><span>Terça a quinta</span><b>8h às 19h30</b></div>
+    <div class="hr"><span>Sexta</span><b>8h às 18h</b></div>
+    <div class="hr"><span>Sábado</span><b>22h às 0h</b></div>
+    <div class="hr"><span>Domingo</span><b>9h às 14h</b></div>
+  </div>
+  <div class="list" style="margin-top:10px">
+    <div class="it">
+      <h3>Ouvidoria e achados e perdidos</h3>
+      <div class="hr"><span>Terça a sábado</span><b>8h às 23h</b></div>
+      <div class="hr"><span>Domingo</span><b>8h às 12h</b></div>
+      <p>Núcleo central do parque, com apoio nas áreas de acampamento.</p>
+    </div>
+    <div class="it"><h3>Saúde</h3><p>Farmácia dentro do parque, 10 postos de saúde e Hospital Geral 24h.</p></div>
+    <div class="it">
+      <h3>Gás, água e gelo (Edgás)</h3><p>Ao lado do Mercado Central. WhatsApp (17) 98198-5747.</p>
+      <div class="hr"><span>Gás P13 (recarga)</span><b>R$ 115</b></div>
+      <div class="hr"><span>Caução do botijão</span><b>R$ 150</b></div>
+      <div class="hr"><span>Galão 20 L (recarga)</span><b>R$ 15</b></div>
+      <div class="hr"><span>Caução do galão</span><b>R$ 20</b></div>
+      <div class="hr"><span>Gelo moído 12,5 kg</span><b>R$ 17</b></div>
+      <div class="hr"><span>Gelo em cubo 5 kg</span><b>R$ 15</b></div>
+      <div class="hr"><span>Água 500 ml / 1,5 L / com gás</span><b>R$ 1,50 / 3 / 3</b></div>
+      <p>Quem pagou caução devolve o vasilhame no mesmo ponto no fim do evento.</p>
+    </div>
+    <div class="it"><h3>Chip TIM</h3><p>Plano BLACK 30 GB por R$ 50 (WhatsApp e Instagram ilimitados). A região tem sinal fraco nas outras operadoras. Venda no estande da TIM, na EXPO Campori.</p></div>
+    <div class="it"><h3>Cultos ao vivo</h3><p>Edição Ômega com transmissão completa: cultos às 7h30 e programas da noite às 20h.</p></div>
+    <div class="it"><h3>Barracas (Gripa Náutica)</h3><p>Estande no Campori. WhatsApp (16) 98186-0295.</p></div>
+  </div>
+</section>
+
+<section class="view" id="v-clube" hidden>
+  <style>
+  .lote{background:var(--blk);color:#fff;border-radius:18px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+  .lote .n{background:var(--or);color:#111;border-radius:14px;padding:10px 14px;text-align:center}
+  .lote .n small{display:block;font-size:12px;font-weight:700}
+  .lote .n b{font:800 40px/1 "Saira Condensed",sans-serif}
+  .lote h3{font:800 24px/1.1 "Saira Condensed",sans-serif}
+  .lote p{margin:4px 0 0;color:#cfcfcf;font-size:14px}
+  .ap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+  .ap .it .d{font-size:24px}
+  .rg li{margin:6px 0}
+  .mac{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+  .mac img{width:110px;height:auto;flex:none}
+  .mac p{margin:4px 0 0;color:var(--mut);font-size:14px}
+  </style>
+  <div class="mac"><img src="macacada.webp" alt="Macacada Excelência"><div><h2 class="sec" style="margin:0">Excelência da Criação</h2><p>Lapa-PR · Associação Sul Paranaense · desde 1999</p></div></div>
+  <div class="lote">
+    <div class="n"><small>LOTE</small><b>ASP-50</b></div>
+    <div><h3>Área de acampamento · 480 m²</h3><p>Associação Sul Paranaense, Edição Ômega. É a mesma área física usada pelo clube Maranata (ACP-55) na Edição Alpha. Cozinha fica em área separada.</p></div>
+  </div>
+  <div class="ap">
+    <div class="it"><div class="d">Qua 13 · 9h42</div><h3>Fanfarra</h3><p>Bateria B2 · Arena, lateral direita, parte de cima</p></div>
+    <div class="it"><div class="d">Qua 13 · 10h06</div><h3>Ordem Unida</h3><p>Bateria B3 · Arena, lateral esquerda. Apresentação de 4 min</p></div>
+    <div class="it"><div class="d">Qui 14 · o dia todo</div><h3>Provas P1 a P6</h3><p>Dia da USB nos eventos · troféu com 5 de 8</p></div>
+    <div class="it"><div class="d">Sex 15 · 8h45</div><h3>Impacto Barretos</h3><p>Livros missionários · só diretoria · Portaria A</p></div>
+    <div class="it"><div class="d">Sáb 16 · 6h30</div><h3>Uniforme de gala</h3><p>Portal da USB · ou 10h às 12h</p></div>
+  </div>
+
+  <h2 class="sec">Provas de quinta (14/01)</h2>
+  <div class="list">
+    <div class="it"><h3>P1 · Sempre no Alvo · 8 min</h3><p>6 desbravadores, um de cada classe (10 a 15 anos), recitam versos para ganhar flechas; depois atiradores de 10 a 15 anos usam as flechas nos 6 alvos.</p></div>
+    <div class="it"><h3>P2 · Sempre Rumo ao Alto · 4 min</h3><p>Escalada. 1 de cada classe + 1 da diretoria (16+). Pontua se 5 dos 7 chegarem ao topo.</p></div>
+    <div class="it"><h3>P3 · Labirinto das Classes · 5 min</h3><p>3 desbravadores rastejam pelo labirinto atrás de 6 esferas. Precisa de 5 esferas; quem faltar recupera no estilingue gigante.</p></div>
+    <div class="it"><h3>P4 · Sempre Usando a Armadura · 12 min</h3><p>1 é içado na grua e 11 puxam as cordas para montar a insígnia do RUD sorteada. No fim, o diretor sobe na plataforma do tanque e cai na água.</p></div>
+    <div class="it"><h3>P5 · Aguardando a Volta do Fiel e Verdadeiro · 12 min</h3><p>Perguntas das classes na roleta, travessia, lançamento de foguete e nós às cegas (direito, lais de guia, pescador, simples ou oito). O diretor toca o sino no fim.</p></div>
+    <div class="it"><h3>P6 · Sempre Superando Desafios · 10 + 10 min</h3><p>Cross com 5 obstáculos (até 59 inscritos: 18 participantes; 60 a 90: 36; acima de 90: 56; categorias 10-12, 13-15 e 16+) e Desafio das Portas: cavalo com amarras, vestir o desbravador, nós, mochila, primeiros socorros ou hasteamento. Vale por 2 no troféu.</p></div>
+  </div>
+
+  <h2 class="sec">Pontos bônus</h2>
+  <div class="list">
+    <div class="it"><h3>Ordem Unida e Fanfarra · 25 + 25</h3><p>Só ganha quem se apresentar no horário do clube.</p></div>
+    <div class="it"><h3>Bíblias para Angola · até 100</h3><p>Bíblias em número igual ao de inscritos = 100 pontos; menos que isso = 50. Entregar no Berrantão.</p></div>
+    <div class="it"><h3>Projeto Comunitário ADRA · 100</h3><p>Trilha feita no adra-doar.org. No Campori, o diretor vai ao estande da ADRA com o código do clube para validar os pontos e retirar os emblemas.</p></div>
+    <div class="it"><h3>Caixa de primeiros socorros · 10</h3><p>Conferida na inspeção.</p></div>
+  </div>
+
+  <h2 class="sec">Regras para lembrar</h2>
+  <div class="it"><ul class="rg" style="margin:0;padding-left:20px;font-size:15px">
+    <li>Ninguém sai do parque durante o Campori (sem passeios). Menores não saem nem para os projetos.</li>
+    <li>Proibido drone em todo o parque: perde pontos e o aparelho fica retido.</li>
+    <li>Proibido micro-ondas e forno elétrico na cozinha.</li>
+    <li>Tenda maior que 5 × 5 m, ou duas juntas, precisa de ART.</li>
+    <li>Clube não pode vender refeição. Só os 5 restaurantes oficiais.</li>
+    <li>A organização não recebe encomendas para os clubes: quem compra traz até a área.</li>
+    <li>Levar a lição da Escola Sabatina: quem mostra nos estandes ganha pin (enquanto durar).</li>
+    <li>Levar a carteira de vacinação (física ou digital).</li>
+    <li>Ordem Unida: mínimo de 3 comandos básicos, todos com o mesmo tipo de uniforme, 4 minutos.</li>
+    <li>Fanfarra: sem músicas de estilo popular.</li>
+  </ul></div>
+
+  <h2 class="sec">Kit de higiene (1 por clube)</h2>
+  <div class="it"><p style="margin:0">Escova de dentes, creme dental, sabonete, shampoo, desodorante, papel higiênico (2 ou 4 rolos), absorventes, pente ou escova, toalha e lenços umedecidos. Tudo novo, lacrado, em necessaire ou sacola, identificado com clube, Associação e União. Sem remédios, lâminas, vidro ou inflamáveis.</p></div>
+  <div class="it" style="margin-top:10px"><h3>Livros missionários</h3><p>1 por inscrito, novo, em português, título de 2027. Embalados e identificados com clube, ASP e USB.</p></div>
+
+  <h2 class="sec">Pasta de segurança</h2>
+  <p class="nota" style="margin-top:0">Tudo assinado e em ordem alfabética. Por participante: ticket → fichas → cópia do documento → autorização dos pais. Marque o que já está pronto (fica salvo neste celular).</p>
+  <div class="list" id="pasta"></div>
+</section>
+<section class="view" id="v-mapas" hidden>
+  <style>
+  .mp{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+  .mp button{display:block;width:100%;border:0;padding:0;background:#fff;cursor:zoom-in}
+  .mp img{width:100%;height:auto;display:block}
+  .mp div{padding:12px 14px}
+  .mp h3{font:800 22px/1.1 "Saira Condensed",sans-serif}
+  .mp p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+  .mp ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+  .zoom{position:fixed;inset:0;z-index:20;background:#000;overflow:auto}
+  .zoom[hidden]{display:none}
+  .zoom img{display:block;width:auto;max-width:none;height:auto;min-width:100%}
+  .zoom button{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:var(--or);color:#111;font-size:26px;font-weight:700}
+  </style>
+  <h2 class="sec">Mapas</h2>
+  <p class="nota" style="margin-top:0">Toque no mapa para ampliar e arrastar.</p>
+
+  <div class="mp">
+    <button data-z="mapa.webp" aria-label="Ampliar mapa do parque"><img src="mapa.webp" alt="Mapa geral do Parque do Peão com a área da USB circulada em laranja"></button>
+    <div><h3>Parque do Peão · chegada e áreas</h3><p>Área da USB circulada em laranja. O lote ASP-50 e a cozinha do clube ficam dentro dela.</p>
+    <ul><li>Ônibus da USB entra pela <b>Triagem norte</b> (SP-326).</li><li>Portão mais perto da USB: <b>G</b>. Rodoviária da USB: <b>7</b>.</li><li>A cozinha da USB aparece no mapa como "USB Cozinhas", no meio da área.</li></ul></div>
+  </div>
+
+  <div class="mp">
+    <button data-z="arena.webp" aria-label="Ampliar mapa da Arena"><img src="arena.webp" alt="Mapa da Arena com as áreas de concursos e inspeção"></button>
+    <div><h3>Arena · concursos e inspeção</h3><p>Palco no alto do mapa.</p>
+    <ul><li><b>1 · Ordem Unida</b>: lateral esquerda · Qua 13, 10h06, bateria B3.</li><li><b>2 · Fanfarra</b>: lateral direita, em cima · Qua 13, 9h42, bateria B2.</li><li><b>3 · Uniforme de campo</b>: lateral direita, embaixo · Qua 13, manhã.</li></ul></div>
+  </div>
+
+  <div class="mp">
+    <button data-z="area.webp" aria-label="Ampliar mapa do camping da USB"><img src="area.webp" alt="Mapa do camping da USB com o acampamento, a cozinha e a cruz vermelha do clube marcados"></button>
+    <div><h3>Camping da USB · Ômega</h3><p>Mapa "Camping USB · Opção 2 Revisado". 64 inscritos do clube, 7,5 m² por inscrito.</p>
+    <ul><li><b>Acampamento:</b> lote ASP-50, 480 m², 21 × 22,9 m. Cruz vermelha ao lado.</li><li><b>Cozinha:</b> USB-131, 10 × 10 m (102 m²), do outro lado do camping.</li><li>Vizinhos: Guará (ASP-51), clube Everest (ANC-62), Valores de Cristo (ASP-49); atrás, ASP-42 a 44.</li></ul></div>
+  </div>
+  <div class="mp">
+    <button data-z="lote.webp" aria-label="Ampliar mapa do lote"><img src="lote.webp" alt="Lote ASP-50 com as medidas e os vizinhos" loading="lazy"></button>
+    <div><h3>Lote ASP-50 com as medidas</h3></div>
+  </div>
+  <div class="mp">
+    <button data-z="coz.webp" aria-label="Ampliar mapa da cozinha"><img src="coz.webp" alt="Cozinha USB-131 com as medidas" loading="lazy"></button>
+    <div><h3>Cozinha USB-131 com as medidas</h3></div>
+  </div>
+  <h2 class="sec" style="margin-top:20px">Mapas oficiais do app do Campori</h2>
+  <div class="mp">
+    <button data-z="oficiais/planta-oficial.webp" aria-label="Ampliar Planta oficial do VI Campori"><img src="oficiais/planta-oficial.webp" alt="Planta oficial do VI Campori" loading="lazy"></button>
+    <div><h3>Planta oficial do VI Campori</h3><p>Áreas de cada União, cozinhas, banheiros e ranchos.</p></div>
+  </div>
+  <div class="mp">
+    <button data-z="oficiais/postos-medicos.webp" aria-label="Ampliar Postos médicos"><img src="oficiais/postos-medicos.webp" alt="Postos médicos" loading="lazy"></button>
+    <div><h3>Postos médicos</h3><p>10 postos numerados. Os postos 3 e 9 funcionam 24h; os outros, 16h. O mais perto do nosso lote é o posto 1.</p></div>
+  </div>
+  <div class="mp">
+    <button data-z="oficiais/guia-rodoviario.webp" aria-label="Ampliar Guia rodoviário e trânsito"><img src="oficiais/guia-rodoviario.webp" alt="Guia rodoviário e trânsito" loading="lazy"></button>
+    <div><h3>Guia rodoviário e trânsito</h3><p>USB: Portão G e rodoviárias 6 e 7. Triagem norte.</p></div>
+  </div>
+  <div class="mp">
+    <button data-z="oficiais/area-central.webp" aria-label="Ampliar Área central"><img src="oficiais/area-central.webp" alt="Área central" loading="lazy"></button>
+    <div><h3>Área central</h3><p>Big Cozinha, CPB, ADRA, Praça, Berrantão e EXPO.</p></div>
+  </div>
+  <div class="mp">
+    <button data-z="oficiais/berrantao.webp" aria-label="Ampliar Berrantão · instituições e parceiros"><img src="oficiais/berrantao.webp" alt="Berrantão · instituições e parceiros" loading="lazy"></button>
+    <div><h3>Berrantão · instituições e parceiros</h3><p>Estandes da IASD, IATEC (especialidades), Novo Tempo e Educação.</p></div>
+  </div>
+  <div class="mp">
+    <button data-z="oficiais/expo-shopping.webp" aria-label="Ampliar EXPO Campori · shopping"><img src="oficiais/expo-shopping.webp" alt="EXPO Campori · shopping" loading="lazy"></button>
+    <div><h3>EXPO Campori · shopping</h3><p>Blocos e estandes de cada loja.</p></div>
+  </div>
+  <div class="mp">
+    <button data-z="oficiais/quiosques.webp" aria-label="Ampliar Quiosques de alimentação"><img src="oficiais/quiosques.webp" alt="Quiosques de alimentação" loading="lazy"></button>
+    <div><h3>Quiosques de alimentação</h3><p>Lojas de cada quiosque.</p></div>
+  </div>
+</section>
+<section class="view" id="v-arquivos" hidden>
+  <style>
+  .doc{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;color:inherit;text-decoration:none;min-height:64px}
+  .doc .ic{flex:none;width:46px;height:56px;border-radius:6px;background:var(--blk);color:var(--or);display:grid;place-items:center;font:800 15px "Saira Condensed",sans-serif}
+  .doc b{display:block;font-size:16px}
+  .doc small{color:var(--mut);font-size:13px}
+  .doc:focus-visible{outline:3px solid var(--or)}
+  button.doc{width:100%;text-align:left;font:inherit;cursor:pointer}
+  .lv{position:fixed;inset:0;z-index:80;background:#1b1b1b;display:flex;flex-direction:column}
+  .lv[hidden]{display:none}
+  .lvh{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#111;color:#fff}
+  .lvh b{flex:1;font:800 18px "Saira Condensed",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lvh button{min-width:44px;min-height:44px;border:0;border-radius:10px;background:#2a2a2a;color:#fff;font-weight:800;font-size:20px}
+  .lvh button#lvx{background:var(--or);color:#111;font-size:15px;padding:0 12px}
+  .lvp{flex:1;overflow:auto;padding:10px;-webkit-overflow-scrolling:touch}
+  .lvp img{display:block;width:100%;max-width:none;height:auto;margin:0 auto 10px;background:#fff;border-radius:4px}
+  .lvp small{display:block;color:#aaa;text-align:center;margin:-6px 0 12px;font-size:12px}
+  </style>
+  <h2 class="sec">Arquivos</h2>
+  <p class="nota" style="margin-top:0">Toque para ler aqui dentro do app. Use + e − para aumentar.</p>
+  <div id="docs"></div>
+  <div class="lv" id="lv" hidden role="dialog" aria-label="Leitor de arquivo"><div class="lvh"><b id="lvt"></b><button id="lvm" aria-label="Diminuir">−</button><button id="lvp" aria-label="Aumentar">+</button><button id="lvx">Fechar</button></div><div class="lvp" id="lvc"></div></div>
+  <h2 class="sec">Links oficiais</h2>
+  <a class="doc" href="https://appdsa.ucb.systems/dsa-campori2027/app-inc/PT_Manual_de_Eventos_VI_Campori_DSA.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Manual de Eventos (original)</b><small>Versão completa em alta qualidade, no site da DSA</small></span></a>
+  <a class="doc" href="https://camporidsa.org" target="_blank" rel="noopener"><span class="ic">WEB</span><span><b>Site oficial</b><small>camporidsa.org</small></span></a>
+  <a class="doc" href="https://play.google.com/store/apps/details?id=org.campori.dsa.app" target="_blank" rel="noopener"><span class="ic">APP</span><span><b>App oficial · Android</b><small>Google Play</small></span></a>
+  <a class="doc" href="https://apps.apple.com/us/app/vi-campori-dsa/id6756615827" target="_blank" rel="noopener"><span class="ic">APP</span><span><b>App oficial · iPhone</b><small>App Store</small></span></a>
+</section>
+</main>
+<div class="zoom" id="zoom" hidden><img id="zimg" alt="Mapa ampliado"><button id="zx" aria-label="Fechar mapa">×</button></div>
+
+<script>
+{
+const D=(d,h='00:00')=>new Date(`2027-01-${d}T${h}:00-03:00`);
+const dias=[
+ {n:12,w:'Ter',t:'Chegada',s:'Entrada liberada a partir da 0h'},
+ {n:13,w:'Qua',t:'Dia da USB no carrossel',s:'Fanfarra e Ordem Unida Criativa'},
+ {n:14,w:'Qui',t:'Dia das provas da USB',s:'Eventos P1 a P6 do Manual de Eventos'},
+ {n:15,w:'Sex',t:'Impacto Barretos',s:'Projeto social da Associação Sul Paranaense'},
+ {n:16,w:'Sáb',t:'Sábado',s:'Inspeção do uniforme de gala'},
+ {n:17,w:'Dom',t:'Último dia',s:'Encerramento da Edição Ômega'}
+];
+const culto=n=>({h:'07:30',f:'08:30',t:'Culto da manhã',p:'Transmitido ao vivo.',l:'Arena'});
+const noite=n=>({h:'20:00',f:'22:00',t:'Programa da noite',p:'Transmitido ao vivo.',l:'Arena'});
+const ev={
+ 12:[
+  {h:'00:00',f:'23:59',t:'Início da entrada no parque',p:'Ônibus com a identificação da União no vidro e documentos em mãos.',k:1},
+  {h:'',t:'Triagem 2 · lado norte',p:'A USB entra pela SP-326. Boas-vindas e oração com a equipe da DSA.',l:'Triagem norte'},
+  {h:'',t:'Check-in',p:'Na portaria indicada na triagem (A, B, F ou G).',l:'Portaria'},
+  {h:'',t:'Crachás e kits do clube',p:'Retirar na tenda da União e, ali mesmo, entregar os livros missionários e kits de higiene.',l:'Tenda da USB'},
+  {h:'',t:'Montar acampamento',p:'480 m². Bíblia exposta sobre cada colchão; extintor instalado na cozinha; responsável pela segurança identificado com a pasta.',l:'Lote ASP-50',k:1},
+  noite()
+ ],
+ 13:[
+  culto(),
+  {h:'09:00',f:'12:00',t:'Turno da USB no carrossel',p:'Inspeção do uniforme de campo ou clube (B/C), 100% do clube uniformizado. Especialidades também no dia da União.',l:'Arena · lateral direita, parte inferior'},
+  {h:'09:42',f:'09:48',t:'Bandas e Fanfarras · bateria B2',p:'6 minutos de apresentação. Estar pronto antes do horário.',l:'Arena · lateral direita, parte superior',k:1},
+  {h:'10:06',f:'10:12',t:'Ordem Unida Criativa · bateria B3',p:'Janela de 6 minutos para uma apresentação de 4. Quem não se apresenta perde os 25 pontos bônus.',l:'Arena · lateral esquerda (camarote)',k:1},
+  {h:'',t:'Especialidades',p:'ADRA (Serviço Comunitário), SPA (Acampamento Seguro), IATEC (Inteligência Artificial e Cibersegurança).',l:'Praça do Desbravador e Berrantão'},
+  noite()
+ ],
+ 14:[culto(),
+  {h:'',t:'Provas do Manual de Eventos · dia da USB',p:'P1 Sempre no Alvo (8 min) · P2 Rumo ao Alto, escalada (4 min) · P3 Labirinto das Classes (5 min) · P4 Usando a Armadura, grua e tanque (12 min) · P5 Volta do Fiel e Verdadeiro (12 min) · P6 Superando Desafios, cross e portas (vale 2). Horários ainda não divulgados.',l:'Local de eventos',k:1},
+  {h:'',t:'Troféu do clube',p:'Precisa fazer pelo menos 5 das 8 atividades. Entregue no palco de celebração, logo depois que o clube termina.',l:'Palco de celebração'},
+  {h:'',t:'Inspeções no acampamento',p:'Bíblia, pasta de segurança e cozinha podem ser avaliadas a qualquer momento.',l:'Lote ASP-50'},
+  {h:'',t:'Validar o Projeto ADRA',p:'O diretor leva o código do clube ao estande da ADRA (100 pontos). Pode ser em qualquer dia.',l:'Estande da ADRA'},
+  noite()],
+ 15:[culto(),
+  {h:'08:45',f:'12:30',t:'Impacto Barretos · Distribuição de livros missionários',p:'Só membros da diretoria (cota de 12% do clube). Menores não saem do parque. Saída 8h45, volta 12h30.',l:'Saída pela Portaria A',k:1},
+  noite()],
+ 16:[
+  {h:'06:30',f:'07:30',t:'Inspeção do uniforme de gala (1º horário)',p:'100% do clube com uniforme completo, conforme o RUD.',l:'Portal da USB',k:1},
+  culto(),
+  {h:'10:00',f:'12:00',t:'Inspeção do uniforme de gala (2º horário)',p:'Se não passou no primeiro horário.',l:'Portal da USB',k:1},
+  {h:'13:00',t:'Concursos de oratória e música',p:'A partir das 13h. Representantes escolhidos pelas Uniões.',l:'Palco 2'},
+  noite(),
+  {h:'22:00',f:'23:59',t:'Mercado abre',p:'Sábado das 22h à 0h.',l:'Mercado Central'}
+ ],
+ 17:[culto(),
+  {h:'',t:'Devolver botijão e galão',p:'Se pagou caução, devolver no mesmo ponto, ao lado do Mercado Central.',l:'Mercado Central'},
+  {h:'',t:'Mercado aberto 9h às 14h',p:'Ouvidoria até 12h.'}]
+};
+const prazos=[
+ {d:'2026-12-20',h:'23:59',x:'20/12',t:'Habilitar Clube Convidado no SGC',p:'Data limite para Uniões e clubes.'},
+ {d:'2026-12-28',h:'17:00',x:'28/12 · 17h',t:'Pedido antecipado no Mercado do Campori',p:'Planilha + formulário forms.gle/1R14uKhL4hC9Q2SH9. Pagamento antecipado garante fila exclusiva.'},
+ {d:'2027-01-11',h:'23:59',x:'até 11/01',t:'Troca de nomes no SGC',p:'Último dia para clubes Ômega.'},
+ {d:'2027-01-12',h:'00:00',x:'12/01 · 0h',t:'Abertura dos portões',p:'Início da entrada no parque, Edição Ômega.'}
+];
+const pasta=['Relação de viagem conforme a ANTT (nome, nascimento, RG, CPF e contato de emergência)','Declaração de responsabilidade assinada','Ticket de inscrição de cada participante (SGC)','Ficha de cadastro e ficha médica de todos (SGC)','Documento de identificação: original e cópia','Autorização dos pais com firma reconhecida (ou Gov.br para maiores de 16)','Cópia do contrato do ônibus','Dados dos motoristas: nome, telefone e cópia da CNH'];
+
+const $=s=>document.querySelector(s);
+const now=()=>new Date();
+let sel=null;
+const hojeN=()=>{const n=now(),f=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(n),g=k=>+f.find(p=>p.type===k).value;return g('year')===2027&&g('month')===1?g('day'):null};
+
+function renderDias(){
+ const h=hojeN();
+ $('#days').innerHTML=dias.map(d=>`<button aria-pressed="${d.n===sel}" class="${d.n===h?'hoje':''}" data-d="${d.n}"><small>${d.w}</small><b>${d.n}</b></button>`).join('');
+ const d=dias.find(x=>x.n===sel),t=now();
+ $('#dia').innerHTML=`<h2 class="dh">${d.w}, ${d.n}/01 · ${d.t}<span>${d.s}</span></h2>`+ev[sel].map(e=>{
+  let c='ev'+(e.k?' key':'');
+  if(e.h){const a=D(sel,e.h),b=D(sel,e.f||e.h);if(t>b&&e.f)c+=' past';else if(t>=a&&t<=b)c+=' live'}
+  return `<div class="${c}"><time>${e.h?e.h.replace(':00','h').replace(':','h'):'—'}${e.f&&e.f!=='23:59'?`<small>até ${e.f.replace(':00','h').replace(':','h')}</small>`:''}</time><div><h3>${e.t}</h3>${e.p?`<p>${e.p}</p>`:''}${e.l?`<span class="loc">${e.l}</span>`:''}</div></div>`}).join('');
+}
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.d;renderDias()});
+
+function renderNow(){
+ const t=now(),open=D(12),fim=D(17,'23:59');
+ const all=Object.entries(ev).flatMap(([n,l])=>l.filter(e=>e.h).map(e=>({...e,a:D(n,e.h),b:D(n,e.f||e.h),n:+n})));
+ let html,cd=$('#cd');
+ if(t<open){
+  const ms=open-t,dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
+  const p=prazos.find(x=>new Date(`${x.d}T${x.h}:00-03:00`)>t);
+  html=`<small>Faltam para abrir os portões</small><b>Ômega começa terça, 12/01, à 0h</b>${p?`<span>Próximo prazo: ${p.x} · ${p.t}</span>`:''}`;
+  cd.hidden=false;cd.innerHTML=[[dd,'dias'],[hh,'horas'],[mm,'min']].map(([v,l])=>`<div><strong>${v}</strong><em>${l}</em></div>`).join('');
+ }else if(t>fim){html=`<small>Campori encerrado</small><b>Sempre Desbravador!</b>`;cd.hidden=true}
+ else{
+  cd.hidden=true;
+  const live=all.filter(e=>t>=e.a&&t<=e.b&&e.f&&e.f!=='23:59'),nx=all.filter(e=>e.a>t).sort((a,b)=>a.a-b.a)[0];
+  html=live.length?`<small>Agora</small><b>${live.at(-1).t}</b><span>${live.at(-1).l||''}</span>`:`<small>Próximo</small>`;
+  if(nx)html+=(live.length?`<span style="display:block;margin-top:6px">Depois: ${nx.h.replace(':','h')} · ${nx.t}</span>`:`<b>${nx.h.replace(':','h')} · ${nx.t}</b><span>${dias.find(d=>d.n===nx.n).w} ${nx.n}/01${nx.l?' · '+nx.l:''}</span>`);
+ }
+ $('#now').innerHTML=html;
+}
+
+function renderPrazos(){
+ const t=now();
+ $('#prazos').innerHTML=prazos.map(p=>`<div class="it${new Date(`${p.d}T${p.h}:00-03:00`)<t?' done':''}"><div class="d">${p.x}</div><h3>${p.t}</h3><p>${p.p}</p></div>`).join('');
+}
+
+let ok={};try{ok=JSON.parse(localStorage.getItem('omega-pasta')||'{}')}catch(e){}
+function renderPasta(){
+ $('#pasta').innerHTML=pasta.map((p,i)=>`<label class="it${ok[i]?' done':''}" style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-i="${i}" ${ok[i]?'checked':''} style="width:24px;height:24px;accent-color:#ff6a00;flex:none;margin:0"><span>${i+1}. ${p}</span></label>`).join('');
+}
+$('#pasta').addEventListener('change',e=>{const i=e.target.dataset.i;ok[i]=e.target.checked;try{localStorage.setItem('omega-pasta',JSON.stringify(ok))}catch(_){}renderPasta()});
+
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;
+ document.querySelectorAll('nav [data-v]').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v);scrollTo(0,0)});
+
+const docs=[
+ ['Boletim-03.pdf','Boletim Oficial nº 3','13/12/2026 · inspeções, chegada, serviços, escalas dos concursos'],
+ ['Boletim-02.pdf','Boletim Oficial nº 2','29/10/2026 · logística, Day Pass, batismo, investidura, app'],
+ ['Boletim-01.pdf','Boletim Oficial nº 1','19/07/2026 · troféus, vacinação, restaurantes, projetos sociais'],
+ ['Manual-de-Eventos.pdf','Manual de Eventos','Provas P1 a P6 e tabela dos dias de cada União (versão mais leve)'],
+ ['Areas-de-Acampamento-ASP.pdf','Áreas de acampamento · ASP','Lotes dos clubes da ASP na Edição Ômega']
+];
+const pg={'Boletim-03.pdf':['b3',50],'Boletim-02.pdf':['b2',11],'Boletim-01.pdf':['b1',14],'Manual-de-Eventos.pdf':['man',10],'Areas-de-Acampamento-ASP.pdf':['areas',7]};
+$('#docs').innerHTML=docs.map(([f,t,d])=>`<button class="doc" data-doc="${f}"><span class="ic">PDF</span><span><b>${t}</b><small>${d} · ${pg[f][1]} páginas</small></span></button>`).join('');
+let lvz=100;const lvSet=()=>{$('#lvc').querySelectorAll('img').forEach(i=>i.style.width=lvz+'%')};
+$('#docs').addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(!b)return;const f=b.dataset.doc,[k,n]=pg[f],t=docs.find(x=>x[0]===f)[1];
+ $('#lvt').textContent=t;lvz=100;$('#lvc').innerHTML=Array.from({length:n},(_,i)=>`<img src="paginas/${k}-${i+1}.webp" alt="${t}, página ${i+1}" loading="lazy" width="1100" height="1556"><small>Página ${i+1} de ${n}</small>`).join('');
+ $('#lvc').scrollTop=0;$('#lv').hidden=false});
+$('#lvx').addEventListener('click',()=>{$('#lv').hidden=true;$('#lvc').innerHTML=''});
+$('#lvp').addEventListener('click',()=>{lvz=Math.min(300,lvz+50);lvSet()});$('#lvm').addEventListener('click',()=>{lvz=Math.max(100,lvz-50);lvSet()});
+document.querySelectorAll('[data-z]').forEach(b=>b.addEventListener('click',()=>{const im=$('#zimg');im.src=b.dataset.z;im.style.width=(b.dataset.z==='arena.webp'?'180%':b.dataset.z==='mapa.webp'?'260%':/berrantao|expo-shopping/.test(b.dataset.z)?'160%':'220%');$('#zoom').hidden=false}));
+$('#zx').addEventListener('click',()=>{$('#zoom').hidden=true});
+
+sel=hojeN()&&hojeN()>=12&&hojeN()<=17?hojeN():12;
+renderDias();renderNow();renderPrazos();renderPasta();
+setInterval(()=>{renderNow();renderDias()},60000);
+}
+</script>
+</body>
+</html>

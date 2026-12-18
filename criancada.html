@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Macacada no Campori</title>
+<meta name="claude:search" content="Página para os desbravadores de um clube verem a viagem ao VI Campori Sul-Americano, Edição Ômega, em Barretos. Tem contagem regressiva, o que acontece em cada dia, lista da mochila para marcar, regras e coisas legais para fazer no parque, e mapas. Visual preto e laranja com mascote de macaco, estilo guia de acampamento para crianças.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7ef,#0d0d0d);--card:light-dark(#fff,#1b1b1b);--ink:light-dark(#151515,#f3f3f3);--mut:light-dark(#5a5a5a,#ababab);--line:light-dark(#f0dcc8,#2c2c2c);--or:#ff6a00;--ord:light-dark(#c24e00,#ff8a33);--blk:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blk);color:#fff;padding:20px 0 24px;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:12px;align-items:center}
+.hero img.m{width:130px;height:auto;filter:drop-shadow(0 8px 16px rgba(255,106,0,.35))}
+.hero img.c{width:min(100%,260px);height:auto}
+.top h1{font-size:40px;margin:10px 0 6px;color:var(--or)}
+.top p{margin:0;color:#d0d0d0;font-size:16px}
+.cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.cd div{background:var(--or);color:#111;border-radius:14px;text-align:center;padding:8px 0}
+.cd strong{display:block;font:400 34px/1 "Lilita One",sans-serif}
+.cd em{font-style:normal;font-size:13px;font-weight:800}
+.cdm{margin-top:18px;background:#1f1f1f;border-left:6px solid var(--or);border-radius:14px;padding:12px 14px;font-weight:700}
+</style>
+<header class="top"><div class="wrap">
+  <div class="hero">
+    <div>
+      <img class="c" src="logo.webp" alt="VI Campori Sul-Americano · Sempre Desbravador · Barretos 2027">
+      <h1>Bora, Macacada!</h1>
+      <p>Excelência da Criação no VI Campori · Edição Ômega · 12 a 17 de janeiro · Barretos-SP</p>
+    </div>
+    <img class="m" src="macacada.webp" alt="Macacada Excelência">
+  </div>
+  <div class="cd" id="cd"></div>
+</div></header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:4px;padding-block:8px}
+nav button{flex:1;min-height:46px;border:0;border-radius:12px;background:none;font-weight:800;font-size:13px;color:var(--mut);padding:0 2px}
+nav button[aria-selected=true]{background:var(--blk);color:var(--or)}
+main{padding:16px 0 40px}
+.view[hidden]{display:none}
+.sec{font-size:30px;margin:6px 0 4px}
+.sub{margin:0 0 14px;color:var(--mut);font-size:15px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.card h3{font-size:22px}
+.card p{margin:4px 0 0;font-size:16px;color:var(--mut)}
+</style>
+<nav><div class="wrap" role="tablist">
+  <button role="tab" data-v="dias" aria-selected="true">Os dias</button>
+  <button role="tab" data-v="provas">Provas</button>
+  <button role="tab" data-v="mochila">Mochila</button>
+  <button role="tab" data-v="mapas">Acampa</button>
+  <button role="tab" data-v="saude">Saúde</button>
+  <button role="tab" data-v="legal">Dicas</button>
+</div></nav>
+
+<main class="wrap">
+<style>
+.dia{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.dia .n{background:var(--blk);color:#fff;border-radius:14px;text-align:center;padding:8px 0;align-self:start}
+.dia .n small{display:block;font-weight:800;font-size:13px;color:var(--or)}
+.dia .n b{font:400 32px/1 "Lilita One",sans-serif}
+.dia h3{font-size:22px}
+.dia ul{margin:6px 0 0;padding-left:18px}
+.dia li{margin:3px 0}
+.dia li b{color:var(--ord)}
+.dia.big{border-color:var(--or);border-width:3px}
+.dia.hoje{box-shadow:0 0 0 4px var(--or)}
+.todo{background:var(--or);color:#111;border-radius:18px;padding:14px 16px;margin-bottom:14px;font-weight:700}
+.todo h3{font-size:22px}
+.soon{border:2px dashed var(--or);border-radius:18px;padding:14px 16px;font-size:15px;color:var(--mut)}
+</style>
+<section class="view" id="v-dias">
+  <h2 class="sec">O que vai rolar</h2>
+  <p class="sub">A programação completa ainda não saiu. Aqui está o que já sabemos.</p>
+  <div class="todo"><h3>Todo dia</h3>Culto da manhã às 7h30 e programa da noite às 20h, na Arena.</div>
+  <div id="dias"></div>
+  <div class="soon">Quando a organização divulgar o cronograma de cada dia, ele aparece aqui.</div>
+</section>
+
+<style>
+.prog{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 14px}
+.prog i{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+.chk{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-weight:700}
+.chk input{width:26px;height:26px;accent-color:#ff6a00;flex:none;margin:0}
+.chk small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.chk.ok{opacity:.55}
+.chk.ok span{text-decoration:line-through}
+.cnt{font:400 22px/1 "Lilita One",sans-serif;margin-bottom:6px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;background:var(--blk);border-radius:18px;padding:12px;margin-bottom:16px}
+.add input,.add select{font:inherit;font-size:16px;min-height:46px;border-radius:12px;border:0;padding:0 12px;background:#fff;color:#111}
+.add input{grid-column:1/-1}
+.add button{min-height:46px;border:0;border-radius:12px;background:var(--or);color:#111;font-weight:800;padding:0 18px}
+.cat{font:400 22px/1 "Lilita One",sans-serif;margin:16px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.cat small{font:800 14px Nunito,sans-serif;color:var(--mut)}
+.chk .x{margin-left:auto;flex:none;width:40px;height:40px;border:0;border-radius:10px;background:var(--line);font-size:20px;font-weight:800}
+.chk .meu{display:inline-block;font-size:12px;font-weight:800;color:var(--ord);margin-left:6px}
+.zero{min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:800;padding:0 16px;margin-top:6px}
+</style>
+<style>
+.pv{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.pv .tg{display:inline-block;background:var(--blk);color:var(--or);font:400 20px/1 "Lilita One",sans-serif;border-radius:10px;padding:6px 10px;margin-right:6px}
+.pv h3{display:inline;font-size:22px}
+.pv p{margin:8px 0 0;font-size:16px}
+.pv button{display:block;width:100%;border:0;padding:0;margin-top:12px;background:#fff;border-radius:12px;overflow:hidden;cursor:zoom-in}
+.pv button img{width:100%;height:auto;display:block}
+.pv .zt{font-size:13px;color:var(--mut);margin-top:4px}
+.pv .t{color:var(--mut);font-size:14px;font-weight:800}
+.dec{background:var(--or);color:#111;border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.dec h3{font-size:24px}
+.cls{display:grid;gap:8px;margin-top:10px}
+.cls div{background:#fff;border-radius:12px;padding:10px 12px;color:#111;font-size:15px}
+.cls b{display:block;font-size:16px}
+</style>
+<section class="view" id="v-provas" hidden>
+  <h2 class="sec">As provas</h2>
+  <p class="sub">Quinta, 14/01, é o dia da nossa União nas provas. Fazendo 5 das 8 atividades, o Excelência leva o troféu!</p>
+  <div class="dec"><h3>Treine em casa: versos do P1</h3>
+    <p style="margin:4px 0 0">Um desbravador de cada classe recita para ganhar flechas para o clube.</p>
+    <div class="cls">
+      <div><b>Amigo (10 anos)</b>Daniel 1:8 e Mateus 7:12</div>
+      <div><b>Companheiro (11 anos)</b>Voto do Desbravador e 1 Coríntios 9:24-27</div>
+      <div><b>Pesquisador (12 anos)</b>Lei do Desbravador</div>
+      <div><b>Pioneiro (13 anos)</b>Alvo, Lema e as Bem-Aventuranças (Mateus 5:3-10)</div>
+      <div><b>Excursionista (14 anos)</b>Os 12 apóstolos e o fruto do Espírito (Gálatas 5:22-23)</div>
+      <div><b>Guia (15 anos)</b>As três mensagens angélicas (Apocalipse 14) e as 7 igrejas do Apocalipse em ordem</div>
+    </div>
+  </div>
+  <div id="provas"></div>
+</section>
+
+<section class="view" id="v-mochila" hidden>
+  <h2 class="sec">Minha mochila</h2>
+  <p class="sub">Marque o que já separou e coloque o que mais você vai levar. Fica salvo neste celular.</p>
+  <div class="cnt" id="cnt"></div>
+  <div class="prog"><i id="pb"></i></div>
+  <form class="add" id="add">
+    <input id="ni" maxlength="60" placeholder="Ex.: chinelo, pijama, toalha" aria-label="Nome do item" autocomplete="off">
+    <select id="nc" aria-label="Categoria"></select>
+    <button type="submit">Colocar</button>
+  </form>
+  <div id="mochila"></div>
+  <button class="zero" id="zero">Desmarcar tudo</button>
+</section>
+
+<section class="view" id="v-legal" hidden>
+  <h2 class="sec">Coisas legais</h2>
+  <p class="sub">O que tem para fazer e ganhar no Campori.</p>
+  <div id="legal"></div>
+  <h2 class="sec" style="margin-top:22px">Combinados</h2>
+  <p class="sub">Para o Campori ser seguro e o clube não perder pontos.</p>
+  <div id="regras"></div>
+</section>
+
+<style>
+.mp{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+.mp button{display:block;width:100%;border:0;padding:0;background:#fff;cursor:zoom-in}
+.mp img{width:100%;height:auto;display:block}
+.mp div{padding:12px 16px}
+.mp h3{font-size:22px}
+.mp p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+.zoom{position:fixed;inset:0;z-index:20;background:#000;overflow:auto}
+.zoom[hidden]{display:none}
+.zoom img{display:block;max-width:none;height:auto;min-width:100%}
+.zoom button{position:fixed;top:12px;right:12px;width:50px;height:50px;border-radius:50%;border:0;background:var(--or);color:#111;font-size:28px;font-weight:800}
+</style>
+<style>
+.svgc{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;margin-bottom:8px}
+.svgc svg{display:block;width:100%;height:auto}
+.mod{display:inline-block;background:var(--or);color:#111;font-weight:800;font-size:13px;border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.ok h3{color:#1a8f3c}.no h3{color:#d33}
+.card ul,.card ol{margin:8px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.cartao{background:var(--blk);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px}
+.cartao h3{color:var(--or);font-size:22px}
+.cartao p{margin:6px 0;color:#ddd}
+.cartao label{display:block;font-weight:800;font-size:14px;margin-top:8px}
+.cartao input{width:100%;font:inherit;font-size:16px;min-height:44px;border:0;border-radius:10px;padding:0 10px;margin-top:4px}
+</style>
+<section class="view" id="v-mapas" hidden>
+  <h2 class="sec">Mapa 3D</h2>
+  <style>
+  .m3card{display:block;width:100%;border:3px solid var(--or);border-radius:18px;overflow:hidden;padding:0;background:#111;cursor:pointer;position:relative;margin-bottom:8px}
+  .m3card img{display:block;width:100%;height:auto}
+  .m3card span{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--or);color:#111;font:400 22px "Lilita One",sans-serif;padding:10px 20px;border-radius:14px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  #m3{position:fixed;inset:0;z-index:60;background:#dfe9f2}
+  #m3[hidden]{display:none}
+  #m3 iframe{display:block;width:100%;height:100%;border:0}
+  </style>
+  <button class="m3card" id="m3o" aria-label="Abrir o mapa 3D em tela cheia"><img src="mapa3d-previa.jpg" alt="Prévia do mapa 3D com o nosso lote" loading="lazy"><span>Abrir o mapa 3D</span></button>
+  <p class="sub">Abre em tela cheia. Arraste com 1 dedo para andar pelo mapa e use os botões + e − para aproximar. Toque em "Entrar no mapa" para andar com o boneco da Macacada.</p>
+  <div id="m3" hidden></div>
+
+  <h2 class="sec" style="margin-top:20px">Onde a gente fica</h2>
+  <p class="sub">Mapa oficial do camping da USB, Edição Ômega. Toque para aumentar.</p>
+  <div class="mp">
+    <button data-z="area.webp" data-w="230%" aria-label="Aumentar mapa do camping da USB"><img src="area.webp" alt="Mapa do camping da USB com o nosso acampamento, a nossa cozinha e a cruz vermelha marcados"></button>
+    <div><h3>Acampamento e cozinha</h3><p>O acampamento fica numa ponta do camping e a cozinha fica longe, do outro lado, junto com as cozinhas dos outros clubes. Para ir à cozinha, sempre com um líder. A cruz vermelha fica do lado do nosso lote.</p></div>
+  </div>
+  <div class="mp">
+    <button data-z="lote.webp" data-w="200%" aria-label="Aumentar mapa do nosso lote"><img src="lote.webp" alt="Lote ASP-50 do Excelência da Criação com os lotes vizinhos" loading="lazy"></button>
+    <div><h3>Nosso lote e os vizinhos</h3><p>ASP-50, 21 × 22,9 m. Do lado: Guará (ASP-51) e o clube Everest (ANC-62), que não é a nossa unidade Everest. Atrás: Estrela D'alva, Guardiões do Rei e Águias do Sul.</p></div>
+  </div>
+  <div class="mp">
+    <button data-z="coz.webp" data-w="200%" aria-label="Aumentar mapa da nossa cozinha"><img src="coz.webp" alt="Cozinha USB-131 do Excelência da Criação" loading="lazy"></button>
+    <div><h3>Nossa cozinha</h3><p>USB-131, 10 × 10 m. Vizinhas: Pinheiro (USB-130) e a reserva USB-132.</p></div>
+  </div>
+
+  <h2 class="sec" style="margin-top:20px">Dentro do nosso lote</h2>
+  <p class="sub">Como as barracas vão ficar. A diretoria confirma as posições na montagem.</p>
+  <span class="mod">Modelo</span>
+  <div class="svgc"><svg viewBox="0 0 360 330" role="img" aria-label="Modelo do acampamento do clube: barracas dos meninos à esquerda, das meninas à direita, diretoria em cima, bandeira no meio como ponto de encontro e o portal embaixo" font-family="Nunito,sans-serif" font-weight="800">
+    <rect x="8" y="8" width="344" height="270" rx="14" fill="#fff3e6" stroke="#ff6a00" stroke-width="4" stroke-dasharray="10 6"/>
+    <text x="180" y="30" text-anchor="middle" font-size="13" fill="#111">LOTE ASP-50 · 21 × 22,9 m</text>
+    <g font-size="11">
+      <rect x="130" y="40" width="100" height="40" rx="8" fill="#111"/><text x="180" y="65" text-anchor="middle" fill="#ff6a00">DIRETORIA</text>
+      <text x="64" y="58" text-anchor="middle" fill="#555" font-size="11">MENINOS</text>
+      <text x="296" y="58" text-anchor="middle" fill="#555" font-size="11">MENINAS</text>
+    </g>
+    <g font-size="11" fill="#fff">
+      <rect x="22" y="66" width="84" height="44" rx="8" fill="#2f2f2f"/><text x="64" y="93" text-anchor="middle">Raptors</text>
+      <rect x="22" y="118" width="84" height="44" rx="8" fill="#2f2f2f"/><text x="64" y="145" text-anchor="middle">Trovão</text>
+      <rect x="22" y="170" width="84" height="44" rx="8" fill="#2f2f2f"/><text x="64" y="197" text-anchor="middle">Gaviões</text>
+      <rect x="254" y="66" width="84" height="38" rx="8" fill="#c24e00"/><text x="296" y="90" text-anchor="middle">Everest</text>
+      <rect x="254" y="110" width="84" height="38" rx="8" fill="#c24e00"/><text x="296" y="134" text-anchor="middle">Coala</text>
+      <rect x="254" y="154" width="84" height="38" rx="8" fill="#c24e00"/><text x="296" y="178" text-anchor="middle">Panda</text>
+      <rect x="254" y="198" width="84" height="38" rx="8" fill="#c24e00"/><text x="296" y="222" text-anchor="middle">Pantera</text>
+    </g>
+    <circle cx="180" cy="160" r="40" fill="#ff6a00" opacity=".18"/>
+    <line x1="180" y1="128" x2="180" y2="178" stroke="#111" stroke-width="3"/><path d="M180 128 h26 l-6 8 6 8 h-26z" fill="#ff6a00"/>
+    <text x="180" y="196" text-anchor="middle" font-size="11" fill="#111">BANDEIRA</text>
+    <text x="180" y="210" text-anchor="middle" font-size="10" fill="#c24e00">ponto de encontro</text>
+    <g font-size="10" fill="#555"><path d="M122 236 h50" stroke="#888" stroke-width="2"/><text x="147" y="250" text-anchor="middle">varal</text>
+      <rect x="196" y="228" width="36" height="22" rx="4" fill="#ddd"/><text x="214" y="243" text-anchor="middle">lixo</text></g>
+    <rect x="150" y="266" width="60" height="24" rx="6" fill="#111"/><text x="180" y="283" text-anchor="middle" font-size="11" fill="#ff6a00">PORTAL</text>
+    <path d="M180 292 v18" stroke="#111" stroke-width="3" marker-end="url(#a)"/>
+    <defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#111"/></marker></defs>
+    <text x="180" y="326" text-anchor="middle" font-size="11" fill="#111">saída para a área da USB · cozinha fica em outra área</text>
+  </svg></div>
+
+
+  <div class="two">
+    <div class="card ok"><h3>Pode ir</h3><p>Sempre com a unidade ou em dupla, e avisando o conselheiro.</p><ul><li>Arena (cultos, programas, apresentações)</li><li>Praça dos Desbravadores e planetário</li><li>EXPO e estandes de especialidades</li><li>Mercado do Campori</li><li>Banheiros da área da USB</li></ul></div>
+    <div class="card no"><h3>Não pode</h3><ul><li>Andar sozinho, nunca</li><li>Sair do parque (proibido o Campori todo)</li><li>Ir para portões, rodoviárias e estacionamento</li><li>Andar à noite sem o clube</li><li>Entrar em barraca de outro clube</li></ul></div>
+  </div>
+
+  <div class="cartao">
+    <h3>Se eu me perder</h3>
+    <ol style="margin:8px 0 0;padding-left:20px"><li>Pare e fique perto de algo fácil de ver.</li><li>Procure alguém da organização (crachá do Campori) ou vá à Ouvidoria, no centro do parque.</li><li>Diga: "Sou do Clube Excelência da Criação, ASP, União Sul, lote ASP-50."</li></ol>
+    <label for="cc1">Nome do meu conselheiro</label><input id="cc1" maxlength="40">
+    <label for="cc2">Telefone de um líder</label><input id="cc2" maxlength="20" inputmode="tel">
+    <p style="font-size:13px">Fica salvo neste celular. Copie também num papel dentro do crachá.</p>
+  </div>
+
+  <h2 class="sec" style="margin-top:20px">Barraca nota 10</h2>
+  <p class="sub">Do jeito que a inspeção gosta. Vale ponto para o clube!</p>
+  <span class="mod">Modelo</span>
+  <div class="svgc"><svg viewBox="0 0 360 290" role="img" aria-label="Barraca vista de cima: colchões lado a lado com a Bíblia aberta em cada um, mochilas fechadas no fundo, sacola de roupa suja no canto e calçados enfileirados do lado de fora da porta" font-family="Nunito,sans-serif" font-weight="800">
+    <rect x="40" y="14" width="280" height="200" rx="12" fill="#fff" stroke="#111" stroke-width="4"/>
+    <text x="180" y="34" text-anchor="middle" font-size="11" fill="#555">FUNDO DA BARRACA</text>
+    <g fill="#ff6a00"><rect x="58" y="42" width="44" height="30" rx="6"/><rect x="124" y="42" width="44" height="30" rx="6"/><rect x="190" y="42" width="44" height="30" rx="6"/></g>
+    <text x="146" y="88" text-anchor="middle" font-size="10" fill="#c24e00">mochilas fechadas no fundo</text>
+    <g fill="#e9e3dc" stroke="#bbb"><rect x="58" y="96" width="56" height="104" rx="6"/><rect x="124" y="96" width="56" height="104" rx="6"/><rect x="190" y="96" width="56" height="104" rx="6"/></g>
+    <g fill="#111"><rect x="72" y="138" width="28" height="20" rx="2"/><rect x="138" y="138" width="28" height="20" rx="2"/><rect x="204" y="138" width="28" height="20" rx="2"/></g>
+    <g stroke="#fff" stroke-width="1.5"><path d="M86 140 v16"/><path d="M152 140 v16"/><path d="M218 140 v16"/></g>
+    <text x="152" y="128" text-anchor="middle" font-size="10" fill="#111">Bíblia aberta em cada colchão</text>
+    <rect x="262" y="150" width="44" height="50" rx="8" fill="#888"/><text x="284" y="172" text-anchor="middle" font-size="9" fill="#fff">roupa</text><text x="284" y="184" text-anchor="middle" font-size="9" fill="#fff">suja</text>
+    <rect x="262" y="96" width="44" height="40" rx="6" fill="#fff" stroke="#bbb"/><text x="284" y="120" text-anchor="middle" font-size="9" fill="#555">lanterna</text>
+    <rect x="150" y="206" width="60" height="16" fill="#fff"/><text x="180" y="219" text-anchor="middle" font-size="10" fill="#111">PORTA</text>
+    <g fill="#111"><rect x="104" y="238" width="18" height="10" rx="4"/><rect x="126" y="238" width="18" height="10" rx="4"/><rect x="148" y="238" width="18" height="10" rx="4"/><rect x="194" y="238" width="18" height="10" rx="4"/><rect x="216" y="238" width="18" height="10" rx="4"/><rect x="238" y="238" width="18" height="10" rx="4"/></g>
+    <text x="180" y="270" text-anchor="middle" font-size="11" fill="#111">calçados enfileirados do lado de fora</text>
+  </svg></div>
+  <div class="card"><h3>Toda manhã, antes do culto</h3>
+    <ul id="barraca"></ul>
+  </div>
+
+  <h2 class="sec" style="margin-top:20px">Mapas do parque</h2>
+  <p class="sub">Toque no mapa para aumentar.</p>
+  <div class="mp">
+    <button data-z="oficiais/postos-medicos.webp" data-w="230%" aria-label="Aumentar Postos médicos"><img src="oficiais/postos-medicos.webp" alt="Postos médicos" loading="lazy"></button>
+    <div><h3>Postos médicos</h3><p>10 postos numerados. Os postos 3 e 9 funcionam 24h; os outros, 16h. O mais perto do nosso lote é o posto 1.</p></div>
+  </div>
+  <div class="mp">
+    <button data-z="oficiais/area-central.webp" data-w="230%" aria-label="Aumentar Área central"><img src="oficiais/area-central.webp" alt="Área central" loading="lazy"></button>
+    <div><h3>Área central</h3><p>Big Cozinha, CPB, ADRA, Praça, Berrantão e EXPO.</p></div>
+  </div>
+  <div class="mp">
+    <button data-z="oficiais/berrantao.webp" data-w="160%" aria-label="Aumentar Berrantão · instituições e parceiros"><img src="oficiais/berrantao.webp" alt="Berrantão · instituições e parceiros" loading="lazy"></button>
+    <div><h3>Berrantão · instituições e parceiros</h3><p>Estandes da IASD, IATEC (especialidades), Novo Tempo e Educação.</p></div>
+  </div>
+  <div class="mp">
+    <button data-z="oficiais/expo-shopping.webp" data-w="160%" aria-label="Aumentar EXPO Campori · shopping"><img src="oficiais/expo-shopping.webp" alt="EXPO Campori · shopping" loading="lazy"></button>
+    <div><h3>EXPO Campori · shopping</h3><p>Blocos e estandes de cada loja.</p></div>
+  </div>
+  <div class="mp">
+    <button data-z="mapa.webp" data-w="260%" aria-label="Aumentar mapa do parque"><img src="mapa.webp" alt="Mapa do Parque do Peão com a área da nossa União circulada em laranja"></button>
+    <div><h3>O parque</h3><p>Nosso acampamento fica na área da USB, circulada em laranja, perto do Portão G. Nosso lote é o ASP-50.</p></div>
+  </div>
+  <div class="mp">
+    <button data-z="arena.webp" data-w="180%" aria-label="Aumentar mapa da Arena"><img src="arena.webp" alt="Mapa da Arena com as áreas de apresentação"></button>
+    <div><h3>A Arena</h3><p>Número 1 é onde fazemos a Ordem Unida. Número 2 é onde a fanfarra toca. Número 3 é a inspeção do uniforme.</p></div>
+  </div>
+</section>
+<style>
+.sol{background:var(--or);color:#111;border-radius:18px;padding:16px;margin-bottom:12px}
+.sol h3{font-size:24px}
+.sol p{margin:6px 0 0;font-weight:700}
+.agua{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.agua button{width:46px;height:58px;border:3px solid #2b7bd6;border-radius:8px 8px 14px 14px;background:#fff;position:relative;overflow:hidden;padding:0}
+.agua button[aria-pressed=true]{background:#2b7bd6}
+.agua button span{position:absolute;inset:auto 0 4px;font-size:12px;font-weight:800;color:#2b7bd6}
+.agua button[aria-pressed=true] span{color:#fff}
+.bt{min-height:46px;border:0;border-radius:12px;background:var(--blk);color:var(--or);font-weight:800;padding:0 16px}
+.alerta{border:3px solid #d33;border-radius:18px;padding:14px 16px;margin-bottom:12px;background:var(--card)}
+.alerta h3{color:#d33;font-size:22px}
+</style>
+<section class="view" id="v-saude" hidden>
+  <h2 class="sec">Sol e água</h2>
+  <p class="sub">Barretos em janeiro é muito quente. Cuide de você e do seu colega.</p>
+
+  <div class="sol"><h3>Protetor solar</h3>
+    <p>Passe antes de sair da barraca e de novo a cada 2 horas, e sempre depois de suar muito.</p>
+    <p>Rosto, orelhas, nuca, braços e pernas. Boné sempre na cabeça.</p>
+    <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="bt" id="passei">Passei agora</button><span id="solinfo" style="font-weight:800"></span></div>
+  </div>
+
+  <div class="card"><h3>Minha água de hoje</h3>
+    <p>Toque numa garrafinha (500 ml) cada vez que terminar uma. Beba mesmo sem sede, um pouco a cada meia hora.</p>
+    <div class="agua" id="agua"></div>
+    <p id="aguainfo" style="font-weight:800;color:var(--ink)"></p>
+    <p>Xixi bem amarelo ou escuro quer dizer: beba mais água.</p>
+  </div>
+
+  <div class="alerta"><h3>Avise um líder na hora se sentir</h3>
+    <ul style="margin:8px 0 0;padding-left:20px"><li>Tontura ou dor de cabeça forte</li><li>Enjoo ou vômito</li><li>Muito cansaço ou fraqueza</li><li>Pele muito vermelha e quente</li></ul>
+    <p style="margin:8px 0 0;color:var(--mut)">Vá para a sombra, beba água e chame alguém. O parque tem postos de saúde e hospital 24h.</p>
+  </div>
+
+  <div class="card"><h3>Mais dicas</h3><ul><li>Encha a garrafa toda vez que passar por um bebedouro.</li><li>Fique na sombra nos horários mais quentes, quando puder.</li><li>Roupa leve e clara ajuda.</li><li>Viu um colega vermelho ou tonto? Chame um líder.</li></ul></div>
+</section>
+</main>
+<div class="zoom" id="zoom" hidden><img id="zimg" alt="Mapa aumentado"><button id="zx" aria-label="Fechar">×</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const dias=[
+ {n:12,w:'Ter',t:'Chegada!',i:['Os portões abrem à 0h (meia-noite).','O ônibus entra pelo lado norte do parque.','Montamos nosso acampamento no lote ASP-50.','Cada um deixa a Bíblia aberta em cima do colchão: vale ponto na inspeção.']},
+ {n:13,w:'Qua',t:'Nosso grande dia',big:1,i:['<b>9h42</b> · Fanfarra toca na Arena.','<b>10h06</b> · Ordem Unida na Arena.','Manhã toda de uniforme de campo: o clube inteiro uniformizado.','Dia de fazer especialidades nos estandes.']},
+ {n:14,w:'Qui',t:'Dia das provas!',big:1,i:['O dia da USB nas provas do Campori: tiro ao alvo, escalada, labirinto, grua, foguete, cross e mais.','Se o clube fizer 5 das 8 atividades, ganha o troféu no palco.','Veja na aba Provas o que treinar.']},
+ {n:15,w:'Sex',t:'Dia de servir',i:['A diretoria sai cedo para entregar livros na cidade.','A criançada fica no parque com os outros líderes.']},
+ {n:16,w:'Sáb',t:'Sábado de gala',big:1,i:['<b>6h30</b> · Uniforme de gala completo para a inspeção, no Portal da União.','<b>13h</b> · Concursos de oratória e música, no palco 2.','Leve a lição da Escola Sabatina.']},
+ {n:17,w:'Dom',t:'Hora de voltar',i:['Desmontar tudo e deixar a área limpa.','Conferir se nada ficou para trás.']}
+];
+const cats=['Documentos','Bíblia e igreja','Uniformes e roupas','Higiene','Dormir','Outros'];
+const mochila=[
+ ['Bíblia','Vai aberta em cima do colchão.',1],
+ ['Bíblia em português para doar','Nova ou usada, completa. Vai para Angola.',1],
+ ['Documento com foto','Original ou cópia autenticada.',0],
+ ['Carteira de vacinação','Física ou no celular.',0],
+ ['Uniforme de gala completo','Para o sábado.',2],
+ ['Uniforme de campo ou do clube','Para a quarta e a apresentação.',2],
+ ['Lição da Escola Sabatina','Quem mostra nos estandes ganha pin.',1],
+ ['Etiqueta com nome, clube e telefone','Em mochila, garrafa e tudo.',5],
+ ['Garrafa de água','',5],
+ ['Boné e protetor solar','',5],
+ ['Lanterna','',4],
+ ['Roupa de cama e travesseiro','',4]
+];
+const provas=[
+ ['P1','Sempre no Alvo','8 min','Quem recitou ganha flechas. Depois, atiradores de 10 a 15 anos acertam 6 alvos com arco e flecha de ventosa. No último alvo, o acerto ajuda o diretor a enfrentar o calor de Barretos!'],
+ ['P2','Sempre Rumo ao Alto','4 min','Escalada no paredão! Vai um de cada classe e um líder. Pelo menos 5 dos 7 precisam chegar ao topo.'],
+ ['P3','Labirinto das Classes','5 min','Três desbravadores rastejam pelo labirinto procurando 6 esferas, uma de cada classe. Se faltar alguma, tem o estilingue gigante.'],
+ ['P4','Sempre Usando a Armadura','12 min','Um é içado na grua e 11 puxam as cordas para colocar a peça certa no uniforme. No fim, a gente enche um balde com jatos de água até o diretor cair no tanque!'],
+ ['P5','Aguardando a Volta do Fiel e Verdadeiro','12 min','Perguntas das classes na roleta, travessia, lançamento de foguete e nós de olhos vendados: direito, lais de guia, pescador, simples e oito.'],
+ ['P6','Sempre Superando Desafios','10 + 10 min','Cross com obstáculos (madeirite, rastejo com cordas, equilíbrio, ponte e pneu) e o Desafio das Portas: cavalo de bambu, vestir o desbravador, nós, arrumar a mochila, primeiros socorros ou hastear bandeira. Vale por 2!']
+];
+$('#provas').innerHTML=provas.map(([c,t,m,p],i)=>`<div class="pv"><span class="tg">${c}</span><h3>${t}</h3><div class="t">${m}</div><p>${p}</p><button data-z="prova${i+3}.webp" data-w="220%" aria-label="Aumentar arte da prova ${c}"><img src="prova${i+3}.webp" alt="Arte oficial da prova ${c}, ${t}" loading="lazy"></button>${i===5?`<button data-z="prova9.webp" data-w="220%" aria-label="Aumentar arte do Desafio das Portas"><img src="prova9.webp" alt="Arte oficial do Desafio das Portas" loading="lazy"></button>`:''}<div class="zt">Arte do Manual de Eventos · toque para aumentar</div></div>`).join('');
+const legal=[
+ ['Planetário','Na Praça dos Desbravadores. Dá para fazer a especialidade de Astronomia.'],
+ ['Especialidades novas','Inteligência Artificial e Cibersegurança vão ser lançadas no Campori, no estande da IATEC. Também tem Acampamento Seguro e Serviço Comunitário (ADRA).'],
+ ['Pin da Escola Sabatina','Mostre sua lição nos estandes. Os pins acabam, então chegue cedo.'],
+ ['EXPO Campori','Lojas de pins, lenços, camisetas e muito mais.'],
+ ['Pin de batismo','Quem for batizado no Campori ganha um pin especial.'],
+ ['Bíblias para Angola','Cada Bíblia que o clube levar ajuda uma família em Angola e dá pontos para o Excelência.']
+];
+const regras=[
+ ['Fique sempre com o clube','Ninguém sai do parque durante o Campori.'],
+ ['Nada de drone','É proibido em todo o parque. O clube perde pontos.'],
+ ['Etiquete tudo','Achou ou perdeu algo? Vá à Ouvidoria, no centro do parque.'],
+ ['Barraca arrumada','Bíblia à vista e tudo no lugar: a inspeção vale pontos.'],
+ ['Horário é horário','Se faltar na apresentação, o clube perde os pontos.'],
+ ['Precisa de ajuda?','Procure um líder do clube. Tem posto de saúde e hospital 24h no parque.']
+];
+const card=([t,p])=>`<div class="card"><h3>${t}</h3>${p?`<p>${p}</p>`:''}</div>`;
+$('#legal').innerHTML=legal.map(card).join('');
+$('#regras').innerHTML=regras.map(card).join('');
+
+const hoje=()=>{const f=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),g=k=>+f.find(p=>p.type===k).value;return g('year')===2027&&g('month')===1?g('day'):0};
+const h=hoje();
+$('#dias').innerHTML=dias.map(d=>`<div class="dia${d.big?' big':''}${d.n===h?' hoje':''}"><div class="n"><small>${d.w}</small><b>${d.n}</b></div><div><h3>${d.t}</h3><ul>${d.i.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+function cd(){
+ const t=new Date(),open=new Date('2027-01-12T00:00:00-03:00'),fim=new Date('2027-01-17T23:59:00-03:00'),el=$('#cd');
+ if(t<open){const ms=open-t;el.className='cd';el.innerHTML=[[Math.floor(ms/864e5),'dias'],[Math.floor(ms%864e5/36e5),'horas'],[Math.floor(ms%36e5/6e4),'minutos']].map(([v,l])=>`<div><strong>${v}</strong><em>${l}</em></div>`).join('')}
+ else{el.className='cdm';el.textContent=t>fim?'Campori encerrado. Sempre Desbravador!':'Estamos no Campori! Confira o dia de hoje abaixo.'}
+}
+cd();setInterval(cd,60000);
+
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let ok={},meus=[];
+try{ok=JSON.parse(localStorage.getItem('macacada-mochila')||'{}')}catch(e){}
+try{meus=JSON.parse(localStorage.getItem('macacada-meus')||'[]')}catch(e){}
+if(!Array.isArray(meus))meus=[];
+$('#nc').innerHTML=cats.map((c,i)=>`<option value="${i}"${i===2?' selected':''}>${c}</option>`).join('');
+function itens(){return [...mochila.map(([t,p,c],i)=>({id:String(i),t,p,c,m:0})),...meus.map(x=>({id:x.id,t:x.t,p:'',c:x.c,m:1}))]}
+function mo(){
+ const all=itens(),feito=all.filter(x=>ok[x.id]).length;
+ $('#cnt').textContent=feito===all.length&&all.length?`Mochila pronta! ${feito} de ${all.length}`:`${feito} de ${all.length} prontos`;
+ $('#pb').style.width=(all.length?feito/all.length*100:0)+'%';
+ $('#mochila').innerHTML=cats.map((c,ci)=>{const l=all.filter(x=>x.c===ci);if(!l.length)return'';
+  return `<div class="cat">${c}<small>${l.filter(x=>ok[x.id]).length}/${l.length}</small></div>`+l.map(x=>`<label class="chk${ok[x.id]?' ok':''}"><input type="checkbox" data-i="${x.id}" ${ok[x.id]?'checked':''}><span>${esc(x.t)}${x.m?'<em class="meu">meu</em>':''}${x.p?`<small>${x.p}</small>`:''}</span>${x.m?`<button type="button" class="x" data-del="${x.id}" aria-label="Tirar ${esc(x.t)}">×</button>`:''}</label>`).join('')}).join('');
+}
+const save=()=>{try{localStorage.setItem('macacada-mochila',JSON.stringify(ok));localStorage.setItem('macacada-meus',JSON.stringify(meus))}catch(e){}};
+$('#mochila').addEventListener('change',e=>{if(!e.target.dataset.i)return;ok[e.target.dataset.i]=e.target.checked;save();mo()});
+$('#mochila').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;e.preventDefault();const id=b.dataset.del;meus=meus.filter(x=>x.id!==id);delete ok[id];save();mo()});
+$('#add').addEventListener('submit',e=>{e.preventDefault();const t=$('#ni').value.trim();if(!t)return;meus.push({id:'m'+Date.now(),t,c:+$('#nc').value});$('#ni').value='';save();mo();$('#ni').focus()});
+$('#zero').addEventListener('click',()=>{ok={};save();mo()});
+mo();
+
+const barraca=['Colchão e saco de dormir arrumados','Bíblia aberta em cima do colchão','Mochila fechada no fundo da barraca','Roupa suja dentro da sacola','Nada jogado no chão','Calçados enfileirados do lado de fora','Lixo levado para a lixeira','Toalha no varal, não na barraca'];
+$('#barraca').innerHTML=barraca.map(b=>`<li>${b}</li>`).join('');
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+['cc1','cc2'].forEach(id=>{const el=$('#'+id);el.value=ls.get('mac-'+id,'');el.addEventListener('input',()=>ls.set('mac-'+id,el.value))});
+const dia=()=>new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo'}).format(new Date());
+const hm2=d=>d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
+function sol(){const t=ls.get('mac-sol',0);if(!t){$('#solinfo').textContent='Ainda não marcou hoje.';return}
+ const a=new Date(t),prox=new Date(t+2*36e5),agora=Date.now();
+ $('#solinfo').textContent=dia()!==new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo'}).format(a)?'Ainda não marcou hoje.':(agora>=prox.getTime()?`Passou às ${hm2(a)}. Hora de passar de novo!`:`Passou às ${hm2(a)}. Próxima às ${hm2(prox)}.`)}
+$('#passei').addEventListener('click',()=>{ls.set('mac-sol',Date.now());sol()});
+sol();setInterval(sol,60000);
+const META=6;
+function agua(){let a=ls.get('mac-agua',{d:'',n:0});if(a.d!==dia())a={d:dia(),n:0};
+ $('#agua').innerHTML=Array.from({length:8},(_,i)=>`<button aria-pressed="${i<a.n}" data-n="${i+1}" aria-label="${i+1} garrafinhas"><span>${i+1}</span></button>`).join('');
+ const l=(a.n*0.5).toLocaleString('pt-BR');
+ $('#aguainfo').textContent=a.n>=META?`${l} litros hoje. Mandou bem! Continue bebendo.`:`${l} litro${a.n<=2?'':'s'} hoje · faltam ${META-a.n} garrafinhas para a meta do dia (${META}).`;}
+$('#agua').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;let a=ls.get('mac-agua',{d:'',n:0});if(a.d!==dia())a={d:dia(),n:0};const n=+b.dataset.n;a.n=a.n===n?n-1:n;ls.set('mac-agua',a);agua()});
+agua();
+
+$('#m3o').addEventListener('click',()=>{try{const sh=window.parent;if(sh!==window&&sh.document.getElementById('omega-shell')){sh.postMessage({omega:'fullmap'},location.origin);return}}catch(e){}
+ const box=$('#m3');if(!box.firstChild){const f=document.createElement('iframe');f.src='mapa3d.html#full';f.title='Mapa 3D';box.append(f)}box.hidden=false});
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.omega==='closemap'){$('#m3').hidden=true;$('#m3').innerHTML=''}});
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;
+ document.querySelectorAll('nav [data-v]').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v);scrollTo(0,0)});
+document.querySelectorAll('[data-z]').forEach(b=>b.addEventListener('click',()=>{const im=$('#zimg');im.src=b.dataset.z;im.style.width=b.dataset.w;$('#zoom').hidden=false}));
+$('#zx').addEventListener('click',()=>{$('#zoom').hidden=true});
+}
+</script>
+</body>
+</html>
