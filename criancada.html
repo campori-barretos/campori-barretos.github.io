@@ -425,9 +425,9 @@ main{padding:16px 0 40px}
   <h2 class="sec" style="margin-top:22px">Espaço da unidade</h2>
   <div id="un-out" class="uw">
     <h3>🛡️ Entrar na minha unidade</h3>
-    <p class="sub" style="margin:0 0 10px">Peça o código da unidade para o seu conselheiro.</p>
+    <p class="sub" style="margin:0 0 10px">Peça o código da unidade para o seu conselheiro. Diretoria: use o código da diretoria.</p>
     <div class="frm" style="margin:0">
-      <label for="un-u">Unidade</label><select id="un-u"><option value="">Escolha</option><option>Raptors</option><option>Trovão</option><option>Gaviões</option><option>Everest</option><option>Coala</option><option>Panda</option><option>Pantera</option></select>
+      <label for="un-u">Unidade</label><select id="un-u"><option value="">Escolha</option><option>Raptors</option><option>Trovão</option><option>Gaviões</option><option>Everest</option><option>Coala</option><option>Panda</option><option>Pantera</option><option>Diretoria</option></select>
       <label for="un-c">Código da unidade</label><input id="un-c" type="password" inputmode="numeric" maxlength="12" autocomplete="off">
       <button class="big" id="un-go">Entrar</button>
       <p id="un-m" role="status" style="margin:0;font-weight:800;min-height:22px"></p>
@@ -458,8 +458,8 @@ main{padding:16px 0 40px}
   <button class="big alt" id="crf" style="margin-top:10px">Mostrar em tela cheia</button>
   <div class="frm">
     <label for="f-nm">Meu nome</label><input id="f-nm" maxlength="30" autocomplete="off">
-    <label for="f-un">Minha unidade</label><select id="f-un"><option value="">Escolha</option><option>Raptors</option><option>Trovão</option><option>Gaviões</option><option>Everest</option><option>Coala</option><option>Panda</option><option>Pantera</option></select>
-    <label for="f-fn">Eu sou</label><select id="f-fn"><option>Desbravador</option><option>Capitão</option><option>Conselheiro</option><option>Conselheiro associado</option><option>Secretário</option><option value="outro">Outro (escrever)</option></select>
+    <label for="f-un">Minha unidade</label><select id="f-un"><option value="">Escolha</option><option>Raptors</option><option>Trovão</option><option>Gaviões</option><option>Everest</option><option>Coala</option><option>Panda</option><option>Pantera</option><option>Diretoria</option></select>
+    <label for="f-fn">Eu sou</label><select id="f-fn"><option>Desbravador</option><option>Capitão</option><option>Conselheiro</option><option>Conselheiro associado</option><option>Secretário</option><option>Diretor</option><option>Diretoria</option><option value="outro">Outro (escrever)</option></select>
     <input id="f-fo" maxlength="30" placeholder="Escreva o que você é (ex.: Instrutor)" aria-label="Outra função" hidden autocomplete="off">
     <label for="cc1">Nome do meu conselheiro</label><input id="cc1" maxlength="40" autocomplete="off">
     <input id="cc2" type="hidden">
@@ -612,7 +612,7 @@ const fNm=$('#f-nm'),fUn=$('#f-un');
 fNm.value=ls.get('mac-nome','');fUn.value=ls.get('mac-unid','');
 ['cc1','cc2'].forEach(id=>{$('#'+id).value=ls.get('mac-'+id,'')});
 function cracha(){const nm=fNm.value.trim(),un=fUn.value,c1=$('#cc1').value.trim(),c2=$('#cc2').value.trim();
- $('#c-nm').textContent=nm||'Seu nome';$('#c-un').textContent=un?'Unidade '+un:'Unidade';
+ $('#c-nm').textContent=nm||'Seu nome';$('#c-un').textContent=un?(un==='Diretoria'?'Diretoria do clube':'Unidade '+un):'Unidade';
  const ch=$('#c-ch');ch.textContent='';ch.append(c1?`Meu conselheiro: ${c1}`:'Se me achar, avise meu conselheiro.');
  if(c2){const a=document.createElement('a');a.href='tel:'+c2.replace(/[^\d+]/g,'');a.textContent=c2;ch.append(a)}
  if(nm&&un&&c1)ganhar('cracha')}
@@ -710,13 +710,13 @@ $('#un-u').value=(U&&U.u)||ls.get('mac-unid','');
 const hm=d=>new Date(d).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'});
 const dia=d=>new Date(d).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit'});
 function eu(){return (ls.get('mac-nome','')||'').trim()}
-function show(){const ok=!!U;$('#un-out').hidden=ok;$('#un-in').hidden=!ok;if(ok){$('#un-nm').textContent=U.u;carrega();ler();loop()}else stop()}
+function show(){const ok=!!U;$('#un-out').hidden=ok;$('#un-in').hidden=!ok;if(ok){$('#un-nm').textContent=U.u;document.querySelector('[data-ut=chat]').textContent=U.u==='Diretoria'?'💬 Diretoria':'💬 Unidade';carrega();ler();loop()}else stop()}
 function carrega(){msgs=ls.get('mac-chat-'+sala(),[]);last=msgs.length?msgs[msgs.length-1].id:0;$('#chat').dataset.ok='';render()}
 function render(){const c=$('#chat'),fim=c.scrollHeight-c.scrollTop-c.clientHeight<60;let d0='';
  c.innerHTML=msgs.length?msgs.map(m=>{const d=dia(m.criado_em),sep=d!==d0?`<div style="align-self:center;font-size:12px;color:var(--mut);font-weight:800">${d}</div>`:'';d0=d;const me=m.autor===eu();const dir=/diretoria/i.test(m.autor);
   return sep+`<div class="msg${me?' eu':''}${dir?' dir':''}"><b>${esc(m.autor)}${dir?' 📣':''}</b>${esc(m.texto)}<time>${hm(m.criado_em)}</time></div>`}).join(''):'<p style="margin:auto;color:var(--mut);text-align:center">Nenhuma mensagem ainda.<br>'+(aba==='geral'?'Mande um oi para o clube todo! 👋':'Mande um oi para a sua unidade! 👋')+'</p>';
  if(fim||!c.dataset.ok){c.scrollTop=c.scrollHeight;c.dataset.ok=1}}
-async function ler(){if(!U||aba==='mem')return;const sl=sala();try{const n=await call('campori_chat_ler',{p_unidade:sl,p_codigo:U.c,p_depois:last});if(sl!==sala())return;if(n&&n.length){msgs=msgs.concat(n).slice(-120);last=msgs[msgs.length-1].id;ls.set('mac-chat-'+sl,msgs.slice(-60));render()}$('#cinfo').textContent='Respeito sempre, sem palavrão e sem brigas. A diretoria pode ler o chat.'+(aba==='geral'?' 🌎 O Geral é para o clube inteiro: todas as unidades e a diretoria.':'')}
+async function ler(){if(!U||aba==='mem')return;const sl=sala();try{const n=await call('campori_chat_ler',{p_unidade:sl,p_codigo:U.c,p_depois:last});if(sl!==sala())return;if(n&&n.length){msgs=msgs.concat(n).slice(-120);last=msgs[msgs.length-1].id;ls.set('mac-chat-'+sl,msgs.slice(-60));render()}$('#cinfo').textContent='Respeito sempre, sem palavrão e sem brigas. '+(U&&U.u==='Diretoria'&&aba==='chat'?'🔒 Este chat é só da diretoria.':'A diretoria pode ler o chat.')+(aba==='geral'?' 🌎 O Geral é para o clube inteiro: todas as unidades e a diretoria.':'')}
  catch(e){if(e.http&&/codigo/i.test(e.message)){U=null;ls.set('mac-un',null);$('#un-m').textContent='O código da unidade mudou. Peça o novo ao conselheiro.';show()}else $('#cinfo').textContent='📴 Sem internet agora. As mensagens chegam quando voltar o sinal.'}}
 function loop(){stop();timer=setInterval(()=>{if(!document.hidden&&!$('#v-un').hidden&&aba!=='mem')ler()},4000)}
 function stop(){if(timer)clearInterval(timer);timer=null}
