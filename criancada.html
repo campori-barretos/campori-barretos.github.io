@@ -99,6 +99,7 @@ main{padding:16px 0 40px}
   .avs time{display:block;font-size:12px;color:var(--mut);font-weight:800}
   </style>
   <div class="hoje" id="hoje" aria-live="polite"></div>
+  <button type="button" id="cadcall" data-ir="eu" hidden style="display:block;width:100%;text-align:left;border:3px dashed var(--or);border-radius:18px;background:var(--card);padding:14px 16px;margin-bottom:14px;font-weight:800"><span style="font:400 22px/1.1 'Lilita One',sans-serif;color:var(--ord)">🪪 Faça seu cadastro!</span><br><span style="font-weight:700;color:var(--mut);font-size:15px">Toque aqui, coloque seu nome, unidade e conselheiro e envie para a diretoria.</span></button>
   <div class="avs" id="avs" hidden></div>
   <h2 class="sec">O que vai rolar</h2>
   <p class="sub">A programação completa ainda não saiu. Aqui está o que já sabemos.</p>
@@ -574,12 +575,12 @@ $('#crf').addEventListener('click',()=>{$('#crc').classList.add('full');$('#crx'
 $('#crx').addEventListener('click',()=>$('#crc').classList.remove('full'));
 cracha();
 $('#cz3').addEventListener('click',()=>$('#m3o').click());
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b)document.querySelector(`nav [data-v="${b.dataset.ir}"]`).click()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;const t=document.querySelector(`nav [data-v="${b.dataset.ir}"]`);t.click();t.scrollIntoView({inline:'center',block:'nearest'});if(b.id==='cadcall')setTimeout(()=>{$('#f-nm').scrollIntoView({block:'center'});$('#f-nm').focus()},100)});
 // cadastro
 const fFn=$('#f-fn');fFn.value=ls.get('mac-funcao','Desbravador');fFn.addEventListener('change',()=>ls.set('mac-funcao',fFn.value));
 let dev=ls.get('mac-dev','');if(!dev){dev='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);ls.set('mac-dev',dev)}
 const SBC={u:'https://seapfulpissjbbftoorj.supabase.co',k:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNlYXBmdWxwaXNzamJiZnRvb3JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MzYxNTgsImV4cCI6MjExMjQxMjE1OH0.peRlcdtP02UsGrYAnRaL2jI-KGsEu8SanKR7H7Yh_68'};
-function cadMsg(){const c=ls.get('mac-cad',null),pend=ls.get('mac-cad-pend',null);
+function cadMsg(){$('#cadcall').hidden=!!(ls.get('mac-cad',null)||ls.get('mac-cad-pend',null));const c=ls.get('mac-cad',null),pend=ls.get('mac-cad-pend',null);
  $('#cadm').textContent=pend?'⏳ Sem internet agora. Vai enviar sozinho quando tiver sinal.':c?`✓ Cadastro enviado como ${c.n} (${c.u} · ${c.f}).`:'';
  $('#cadb').textContent=c?'Atualizar meu cadastro':'Enviar meu cadastro para a diretoria'}
 async function cadEnviar(d){const r=await fetch(`${SBC.u}/rest/v1/rpc/campori_cadastrar`,{method:'POST',headers:{apikey:SBC.k,Authorization:'Bearer '+SBC.k,'Content-Type':'application/json'},
