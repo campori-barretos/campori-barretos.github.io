@@ -540,14 +540,15 @@ const ex=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 // avisos
 const SB={u:'https://seapfulpissjbbftoorj.supabase.co',k:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNlYXBmdWxwaXNzamJiZnRvb3JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MzYxNTgsImV4cCI6MjExMjQxMjE1OH0.peRlcdtP02UsGrYAnRaL2jI-KGsEu8SanKR7H7Yh_68'};
 const H={apikey:SB.k,Authorization:'Bearer '+SB.k,'Content-Type':'application/json'};
-q('#ava').value=st.get('dir-autor','');
+q('#ava').value=st.get('dir-autor','');{const c=st.get('dir-cod','');q('#avc').value=c;q('#cdc').value=c}
+const lembra=c=>{st.set('dir-cod',c);q('#avc').value=c;q('#cdc').value=c};
 async function lerAv(){try{const r=await fetch(`${SB.u}/rest/v1/campori_avisos?select=id,texto,autor,criado_em&order=criado_em.desc&limit=20`,{headers:H});if(!r.ok)throw 0;const l=await r.json();
   q('#avl').innerHTML=l.length?l.map(a=>`<div class="av"><div><time>${new Date(a.criado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${a.autor?' · '+ex(a.autor):''}</time>${ex(a.texto)}</div><button data-del="${a.id}" aria-label="Apagar aviso">🗑</button></div>`).join(''):'<p class="msg">Nenhum aviso ainda.</p>'}
  catch(e){q('#avl').innerHTML='<p class="msg">Avisos sem conexão agora (ou o banco ainda não foi ativado).</p>'}}
 async function rpc(f,b){const r=await fetch(`${SB.u}/rest/v1/rpc/${f}`,{method:'POST',headers:H,body:JSON.stringify(b)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||'erro');return j}
 q('#avs').addEventListener('click',async()=>{const t=q('#avt').value.trim(),a=q('#ava').value.trim(),c=q('#avc').value.trim();if(!t){q('#avm').textContent='Escreva o aviso.';return}if(!c){q('#avm').textContent='Digite o código da diretoria.';return}
  st.set('dir-autor',a);q('#avm').textContent='Enviando…';
- try{await rpc('campori_aviso_enviar',{p_codigo:c,p_texto:t,p_autor:a});q('#avt').value='';q('#avm').textContent='Aviso enviado! ✓';lerAv()}
+ try{await rpc('campori_aviso_enviar',{p_codigo:c,p_texto:t,p_autor:a});lembra(c);q('#avt').value='';q('#avm').textContent='Aviso enviado! ✓';lerAv()}
  catch(e){q('#avm').textContent=/codigo/i.test(e.message)?'Código errado.':'Não deu para enviar. Confira a internet.'}});
 q('#avl').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const c=q('#avc').value.trim();if(!c){q('#avm').textContent='Digite o código para apagar.';return}
  if(!confirm('Apagar este aviso para todo mundo?'))return;try{await rpc('campori_aviso_apagar',{p_codigo:c,p_id:+b.dataset.del});lerAv()}catch(e){q('#avm').textContent='Não deu para apagar.'}});
@@ -557,7 +558,7 @@ let cads=[];
 const FIC={'Capitão':'⭐ Capitão','Conselheiro':'🧭 Conselheiro','Desbravador':'','Diretoria':'Diretoria'};
 async function lerCad(){const c=q('#cdc').value.trim()||q('#avc').value.trim();if(!c){q('#cdm').textContent='Digite o código da diretoria.';return}
  q('#cdm').textContent='Carregando…';
- try{cads=await rpc('campori_cadastros_ler',{p_codigo:c});st.set('dir-cads',cads);mostraCad(c)}
+ try{cads=await rpc('campori_cadastros_ler',{p_codigo:c});lembra(c);st.set('dir-cads',cads);mostraCad(c)}
  catch(e){const l=st.get('dir-cads',null);if(/codigo/i.test(e.message)){q('#cdm').textContent='Código errado.';return}
   if(l){cads=l;mostraCad(c,true)}else q('#cdm').textContent='Sem conexão (ou o banco ainda não foi ativado).'}}
 function mostraCad(c,velho){const U=['Raptors','Trovão','Gaviões','Everest','Coala','Panda','Pantera','Diretoria'];
