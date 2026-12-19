@@ -414,8 +414,7 @@ main{padding:16px 0 40px}
     <label for="f-un">Minha unidade</label><select id="f-un"><option value="">Escolha</option><option>Raptors</option><option>Trovão</option><option>Gaviões</option><option>Everest</option><option>Coala</option><option>Panda</option><option>Pantera</option></select>
     <label for="f-fn">Eu sou</label><select id="f-fn"><option>Desbravador</option><option>Capitão</option><option>Conselheiro</option></select>
     <label for="cc1">Nome do meu conselheiro</label><input id="cc1" maxlength="40" autocomplete="off">
-    <label for="cc2">Telefone de um líder</label><input id="cc2" maxlength="20" inputmode="tel" autocomplete="off">
-    <small style="color:var(--mut)">O telefone fica salvo só neste celular. Copie também num papel dentro do crachá de verdade.</small>
+    <input id="cc2" type="hidden">
     <button class="big" id="cadb" style="margin-top:6px">Enviar meu cadastro para a diretoria</button>
     <p id="cadm" role="status" style="margin:0;font-weight:800;min-height:22px"></p>
   </div>
@@ -568,7 +567,7 @@ function cracha(){const nm=fNm.value.trim(),un=fUn.value,c1=$('#cc1').value.trim
  $('#c-nm').textContent=nm||'Seu nome';$('#c-un').textContent=un?'Unidade '+un:'Unidade';
  const ch=$('#c-ch');ch.textContent='';ch.append(c1?`Meu conselheiro: ${c1}`:'Se me achar, avise meu conselheiro.');
  if(c2){const a=document.createElement('a');a.href='tel:'+c2.replace(/[^\d+]/g,'');a.textContent=c2;ch.append(a)}
- if(nm&&un&&c1&&c2)ganhar('cracha')}
+ if(nm&&un&&c1)ganhar('cracha')}
 fNm.addEventListener('input',()=>{ls.set('mac-nome',fNm.value);cracha()});fUn.addEventListener('change',()=>{ls.set('mac-unid',fUn.value);cracha()});
 ['cc1','cc2'].forEach(id=>$('#'+id).addEventListener('input',()=>{ls.set('mac-'+id,$('#'+id).value);cracha()}));
 $('#crf').addEventListener('click',()=>{$('#crc').classList.add('full');$('#crx').focus()});
