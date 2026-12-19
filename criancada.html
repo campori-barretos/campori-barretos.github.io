@@ -43,7 +43,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
     </div>
     <img class="m" src="macacada.webp" alt="Macacada Excelência">
   </div>
-  <p id="cdl" style="margin:16px 0 -8px;font-weight:800;color:#ff6a00">Faltam para a saída da Lapa · 11/01 às 4h</p>
+  <p id="cdl" style="margin:16px 0 -8px;font-weight:800;color:#ff6a00">Faltam para o Campori começar</p>
   <div class="cd" id="cd"></div>
 </div></header>
 
@@ -496,7 +496,7 @@ const h=hoje();
 $('#dias').innerHTML=dias.map(d=>`<div class="dia${d.big?' big':''}${d.n===h?' hoje':''}"><div class="n"><small>${d.w}</small><b>${d.n}</b></div><div><h3>${d.t}</h3><ul>${d.i.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
 
 function cd(){
- const t=new Date(),open=new Date('2027-01-11T04:00:00-03:00'),fim=new Date('2027-01-17T23:59:00-03:00'),el=$('#cd');
+ const t=new Date(),open=new Date('2027-01-12T00:00:00-03:00'),fim=new Date('2027-01-17T23:59:00-03:00'),el=$('#cd');
  if(t<open){const ms=open-t;el.className='cd';el.innerHTML=[[Math.floor(ms/864e5),'dias'],[Math.floor(ms%864e5/36e5),'horas'],[Math.floor(ms%36e5/6e4),'minutos']].map(([v,l])=>`<div><strong>${v}</strong><em>${l}</em></div>`).join('')}
  else{el.className='cdm';el.textContent=t>fim?'Campori encerrado. Sempre Desbravador!':'Estamos no Campori! Confira o dia de hoje abaixo.'}
  {const l=document.getElementById('cdl');if(l)l.hidden=!(t<open)}
@@ -633,11 +633,11 @@ function qEnd(){const b=Math.max(qp,ls.get('mac-quiz',0));ls.set('mac-quiz',b);i
  $('#qz').innerHTML=`<div class="pq">Você acertou ${qp} de 10!</div><p>${qp>=7?'Mandou muito bem! Selo Sabichão garantido. 🧠':'Treine mais um pouco e tente de novo. Precisa de 7 para o selo.'}</p><button class="big" id="qgo">Jogar de novo</button>`;$('#qgo').onclick=qStart}
 qHome();
 // hoje
-const SAIDA=new Date('2027-01-11T04:00:00-03:00');
+const SAIDA=new Date('2027-01-11T00:00:00-03:00');
 function hojeCard(){const t=new Date(),d=+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric'}).format(t),m=+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',month:'numeric'}).format(t),y=+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',year:'numeric'}).format(t);
  const el=$('#hoje'),hm=+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'numeric',hourCycle:'h23'}).format(t)*60+ +new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',minute:'numeric'}).format(t);
- if(t<SAIDA&&!(y===2027&&m===1&&d===11)){const dd=Math.floor((SAIDA-t)/864e5);el.innerHTML=`<small>Hoje no Campori</small><h3>${dd<1?'É amanhã! 🚌':`Faltam ${dd} dia${dd>1?'s':''} para a viagem`}</h3><div class="ag">Saída da Lapa: segunda, 11/01, às 4h da manhã<em>Durma cedo na noite anterior e deixe a mochila pronta.</em></div>`;return}
- if(y===2027&&m===1&&d===11){el.innerHTML=`<small>Hoje · segunda 11/01</small><h3>Dia da viagem! 🚌</h3><div class="ag">${hm<240?'Saída às 4h da manhã':'Estamos na estrada para Barretos'}<em>Fique com sua unidade e obedeça o conselheiro no ônibus.</em></div>`;return}
+ if(t<SAIDA){const dd=Math.floor((SAIDA-t)/864e5)+1;el.innerHTML=`<small>Hoje no Campori</small><h3>${dd<=1?'Falta só 1 dia para o Campori! 🏕️':`Faltam ${dd} dias para o Campori`}</h3><div class="ag">Vá arrumando a mochila e faça seu cadastro!<em>A diretoria vai avisar aqui o dia e a hora da saída.</em></div>`;return}
+ if(y===2027&&m===1&&d===11){el.innerHTML=`<small>Hoje · segunda 11/01</small><h3>Amanhã começa o Campori! 🏕️</h3><div class="ag">Fique de olho nos avisos da diretoria<em>Mochila pronta e obedeça sempre o seu conselheiro.</em></div>`;return}
  const dia=dias.find(x=>y===2027&&m===1&&x.n===d);
  if(!dia){el.innerHTML=`<small>Campori encerrado</small><h3>Sempre Desbravador! 🧡</h3><div class="ag">Obrigado por viver o VI Campori com a Macacada.</div>`;return}
  const tm=[{h:450,t:'Culto da manhã na Arena'},{h:1200,t:'Programa da noite na Arena'}];
