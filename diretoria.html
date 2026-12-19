@@ -555,7 +555,7 @@ q('#avl').addEventListener('click',async e=>{const b=e.target.closest('[data-del
 lerAv();
 // cadastros
 let cads=[];
-const FIC={'Capitão':'⭐ Capitão','Conselheiro':'🧭 Conselheiro','Desbravador':'','Diretoria':'Diretoria'};
+const FIC0={'Capitão':'⭐ Capitão','Conselheiro':'🧭 Conselheiro','Conselheiro associado':'🧭 Conselheiro associado','Secretário':'📋 Secretário','Desbravador':''};const FIC=new Proxy(FIC0,{get:(o,k)=>k in o?o[k]:'🔹 '+k});
 async function lerCad(){const c=q('#cdc').value.trim()||q('#avc').value.trim();if(!c){q('#cdm').textContent='Digite o código da diretoria.';return}
  q('#cdm').textContent='Carregando…';
  try{cads=await rpc('campori_cadastros_ler',{p_codigo:c});lembra(c);st.set('dir-cads',cads);mostraCad(c)}

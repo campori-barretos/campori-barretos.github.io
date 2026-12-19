@@ -412,7 +412,8 @@ main{padding:16px 0 40px}
   <div class="frm">
     <label for="f-nm">Meu nome</label><input id="f-nm" maxlength="30" autocomplete="off">
     <label for="f-un">Minha unidade</label><select id="f-un"><option value="">Escolha</option><option>Raptors</option><option>Trovão</option><option>Gaviões</option><option>Everest</option><option>Coala</option><option>Panda</option><option>Pantera</option></select>
-    <label for="f-fn">Eu sou</label><select id="f-fn"><option>Desbravador</option><option>Capitão</option><option>Conselheiro</option></select>
+    <label for="f-fn">Eu sou</label><select id="f-fn"><option>Desbravador</option><option>Capitão</option><option>Conselheiro</option><option>Conselheiro associado</option><option>Secretário</option><option value="outro">Outro (escrever)</option></select>
+    <input id="f-fo" maxlength="30" placeholder="Escreva o que você é (ex.: Instrutor)" aria-label="Outra função" hidden autocomplete="off">
     <label for="cc1">Nome do meu conselheiro</label><input id="cc1" maxlength="40" autocomplete="off">
     <input id="cc2" type="hidden">
     <button class="big" id="cadb" style="margin-top:6px">Enviar meu cadastro para a diretoria</button>
@@ -576,7 +577,11 @@ cracha();
 $('#cz3').addEventListener('click',()=>$('#m3o').click());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;const t=document.querySelector(`nav [data-v="${b.dataset.ir}"]`);t.click();t.scrollIntoView({inline:'center',block:'nearest'});if(b.id==='cadcall')setTimeout(()=>{$('#f-nm').scrollIntoView({block:'center'});$('#f-nm').focus()},100)});
 // cadastro
-const fFn=$('#f-fn');fFn.value=ls.get('mac-funcao','Desbravador');fFn.addEventListener('change',()=>ls.set('mac-funcao',fFn.value));
+const fFn=$('#f-fn'),fFo=$('#f-fo');{const v=ls.get('mac-funcao','Desbravador');if([...fFn.options].some(o=>o.value===v))fFn.value=v;else{fFn.value='outro';fFo.value=v}}
+const fnSync=()=>{fFo.hidden=fFn.value!=='outro'};fnSync();
+const funcao=()=>fFn.value==='outro'?fFo.value.trim():fFn.value;
+fFn.addEventListener('change',()=>{fnSync();if(fFn.value==='outro')fFo.focus();else ls.set('mac-funcao',fFn.value)});
+fFo.addEventListener('input',()=>ls.set('mac-funcao',fFo.value.trim()||'outro'));
 let dev=ls.get('mac-dev','');if(!dev){dev='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);ls.set('mac-dev',dev)}
 const SBC={u:'https://seapfulpissjbbftoorj.supabase.co',k:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNlYXBmdWxwaXNzamJiZnRvb3JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MzYxNTgsImV4cCI6MjExMjQxMjE1OH0.peRlcdtP02UsGrYAnRaL2jI-KGsEu8SanKR7H7Yh_68'};
 function cadMsg(){$('#cadcall').hidden=!!(ls.get('mac-cad',null)||ls.get('mac-cad-pend',null));const c=ls.get('mac-cad',null),pend=ls.get('mac-cad-pend',null);
@@ -584,8 +589,9 @@ function cadMsg(){$('#cadcall').hidden=!!(ls.get('mac-cad',null)||ls.get('mac-ca
  $('#cadb').textContent=c?'Atualizar meu cadastro':'Enviar meu cadastro para a diretoria'}
 async function cadEnviar(d){const r=await fetch(`${SBC.u}/rest/v1/rpc/campori_cadastrar`,{method:'POST',headers:{apikey:SBC.k,Authorization:'Bearer '+SBC.k,'Content-Type':'application/json'},
  body:JSON.stringify({p_aparelho:dev,p_nome:d.n,p_unidade:d.u,p_funcao:d.f,p_conselheiro:d.c})});if(!r.ok)throw new Error(r.status)}
-$('#cadb').addEventListener('click',async()=>{const d={n:fNm.value.trim(),u:fUn.value,f:fFn.value,c:$('#cc1').value.trim()};
+$('#cadb').addEventListener('click',async()=>{const d={n:fNm.value.trim(),u:fUn.value,f:funcao(),c:$('#cc1').value.trim()};
  if(!d.n||!d.u){$('#cadm').textContent='Preencha seu nome e escolha a unidade.';return}
+ if(!d.f){$('#cadm').textContent='Escreva o que você é no campo de baixo.';fFo.focus();return}
  $('#cadm').textContent='Enviando…';
  try{await cadEnviar(d);ls.set('mac-cad',d);ls.set('mac-cad-pend',null);try{localStorage.removeItem('mac-cad-pend')}catch(e){}cadMsg();toast('✓ Cadastro enviado!')}
  catch(e){if(navigator.onLine===false||e instanceof TypeError){ls.set('mac-cad-pend',d);cadMsg()}else $('#cadm').textContent='Não deu para enviar. Tente de novo daqui a pouco.'}});
