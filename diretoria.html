@@ -161,6 +161,18 @@ main{padding:16px 0 40px}
   </div>
 
   <div class="eq">
+    <h3>💬 Chats das unidades</h3>
+    <p style="margin:0;font-size:14px;color:var(--mut)">Veja o que as unidades estão conversando, mande recado e apague mensagens. Usa o código da diretoria.</p>
+    <div class="row"><select id="dcu" aria-label="Unidade"><option>Raptors</option><option>Trovão</option><option>Gaviões</option><option>Everest</option><option>Coala</option><option>Panda</option><option>Pantera</option></select><button class="b" id="dcv" style="margin-top:0">Abrir chat</button></div>
+    <div class="msg" id="dcm" role="status"></div>
+    <div id="dcl" style="max-height:50vh;overflow:auto"></div>
+    <div class="row" id="dcf" hidden><input id="dct" maxlength="300" placeholder="Recado como Diretoria" aria-label="Mensagem da diretoria"><button class="b" id="dcs" style="margin-top:0">Enviar</button></div>
+    <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">🔑 Códigos das unidades</summary>
+      <p style="font-size:14px;color:var(--mut);margin:6px 0">Passe para cada conselheiro o código da unidade dele. Se vazar, troque aqui.</p>
+      <button class="b2" id="dkv">Mostrar códigos</button><div id="dkl"></div></details>
+  </div>
+
+  <div class="eq">
     <h3>✅ Chamada</h3>
     <p style="margin:0;font-size:14px;color:var(--mut)">Para ônibus, paradas e volta da Arena. Use só o primeiro nome. Fica salvo só neste celular.</p>
     <div class="row"><input id="cnm" maxlength="24" placeholder="Primeiro nome" aria-label="Primeiro nome"><select id="cun" aria-label="Unidade"><option>Raptors</option><option>Trovão</option><option>Gaviões</option><option>Everest</option><option>Coala</option><option>Panda</option><option>Pantera</option><option>Diretoria</option></select></div>
@@ -570,6 +582,23 @@ q('#cdv').addEventListener('click',lerCad);
 q('#cdl').addEventListener('click',async e=>{const b=e.target.closest('[data-cdel]');if(!b)return;const x=cads.find(y=>y.aparelho===b.dataset.cdel);
  if(!x||!confirm(`Apagar o cadastro de ${x.nome}?`))return;const c=q('#cdc').value.trim()||q('#avc').value.trim();
  try{await rpc('campori_cadastro_apagar',{p_codigo:c,p_aparelho:x.aparelho});lerCad()}catch(e){q('#cdm').textContent='Não deu para apagar.'}});
+// chats das unidades
+const cod=()=>q('#cdc').value.trim()||q('#avc').value.trim()||st.get('dir-cod','');
+let dmsgs=[];
+async function dcLer(){const c=cod();if(!c){q('#dcm').textContent='Digite o código da diretoria lá em cima (avisos) primeiro.';return}
+ q('#dcm').textContent='Carregando…';try{dmsgs=await rpc('campori_chat_ler',{p_unidade:q('#dcu').value,p_codigo:c,p_depois:0});lembra(c);q('#dcf').hidden=false;
+  q('#dcm').textContent=dmsgs.length?`${dmsgs.length} mensagens (as mais novas embaixo)`:'Nenhuma mensagem nessa unidade ainda.';
+  q('#dcl').innerHTML=dmsgs.map(m=>`<div class="av"><div><time>${new Date(m.criado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${ex(m.autor)}</time>${ex(m.texto)}</div><button data-dcdel="${m.id}" aria-label="Apagar mensagem">🗑</button></div>`).join('');const l=q('#dcl');l.scrollTop=l.scrollHeight}
+ catch(e){q('#dcm').textContent=/codigo/i.test(e.message)?'Código da diretoria errado.':'Sem conexão (ou o banco ainda não foi ativado).'}}
+q('#dcv').addEventListener('click',dcLer);q('#dcu').addEventListener('change',()=>{if(!q('#dcf').hidden)dcLer()});
+q('#dcl').addEventListener('click',async e=>{const b=e.target.closest('[data-dcdel]');if(!b||!confirm('Apagar esta mensagem do chat?'))return;try{await rpc('campori_chat_apagar',{p_codigo:cod(),p_id:+b.dataset.dcdel});dcLer()}catch(e){q('#dcm').textContent='Não deu para apagar.'}});
+q('#dcs').addEventListener('click',async()=>{const t=q('#dct').value.trim();if(!t)return;const a='Diretoria'+(q('#ava').value.trim()?' · '+q('#ava').value.trim():'');
+ try{await rpc('campori_chat_enviar',{p_unidade:q('#dcu').value,p_codigo:cod(),p_autor:a.slice(0,30),p_texto:t});q('#dct').value='';dcLer()}catch(e){q('#dcm').textContent=/devagar/.test(e.message)?'Espere 2 segundos.':'Não deu para enviar.'}});
+q('#dkv').addEventListener('click',async()=>{try{const l=await rpc('campori_un_codigos',{p_codigo:cod()});
+ q('#dkl').innerHTML=l.map(x=>`<div class="al"><span style="flex:1">${ex(x.unidade)}</span><b style="font-size:18px;letter-spacing:2px">${ex(x.codigo)}</b><button type="button" class="x" data-dk="${ex(x.unidade)}" aria-label="Trocar código da ${ex(x.unidade)}" style="min-width:64px">Trocar</button></div>`).join('')}
+ catch(e){q('#dkl').innerHTML=`<p class="msg">${/codigo/i.test(e.message)?'Código da diretoria errado.':'Sem conexão (ou o banco ainda não foi ativado).'}</p>`}});
+q('#dkl').addEventListener('click',async e=>{const b=e.target.closest('[data-dk]');if(!b)return;const n=prompt(`Novo código para ${b.dataset.dk} (3 a 12 números ou letras):`);if(!n)return;
+ try{await rpc('campori_un_trocar',{p_codigo:cod(),p_unidade:b.dataset.dk,p_novo:n.trim()});q('#dkv').click()}catch(e){alert('Não deu para trocar. Use de 3 a 12 caracteres.')}});
 // chamada
 let ch=st.get('dir-chamada',{l:[],p:{}}),soF=false;const UN=['Raptors','Trovão','Gaviões','Everest','Coala','Panda','Pantera','Diretoria'];
 const sv=()=>st.set('dir-chamada',ch);

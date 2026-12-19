@@ -67,6 +67,7 @@ main{padding:16px 0 40px}
   <button role="tab" data-v="mapas">Acampa</button>
   <button role="tab" data-v="saude">Saúde</button>
   <button role="tab" data-v="legal">Dicas</button>
+  <button role="tab" data-v="un">Unidade 🛡️</button>
   <button role="tab" data-v="eu">Eu ⭐</button>
 </div></nav>
 
@@ -101,6 +102,7 @@ main{padding:16px 0 40px}
   <div class="hoje" id="hoje" aria-live="polite"></div>
   <button type="button" id="cadcall" data-ir="eu" hidden style="display:block;width:100%;text-align:left;border:3px dashed var(--or);border-radius:18px;background:var(--card);padding:14px 16px;margin-bottom:14px;font-weight:800"><span style="font:400 22px/1.1 'Lilita One',sans-serif;color:var(--ord)">🪪 Faça seu cadastro!</span><br><span style="font-weight:700;color:var(--mut);font-size:15px">Toque aqui, coloque seu nome, unidade e conselheiro e envie para a diretoria.</span></button>
   <div class="avs" id="avs" hidden></div>
+  <button type="button" data-ir="un" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:18px;background:var(--blk);color:#fff;padding:14px 16px;margin-bottom:14px;font-weight:800"><span style="font-size:34px" aria-hidden="true">🛡️</span><span><span style="font:400 21px/1.1 'Lilita One',sans-serif;color:var(--or)">Espaço da unidade</span><br><span style="font-weight:700;color:#ccc;font-size:14px">Chat da sua unidade e os Macacada Games</span></span></button>
   <h2 class="sec">O que vai rolar</h2>
   <p class="sub">A programação completa ainda não saiu. Aqui está o que já sabemos.</p>
   <div class="todo"><h3>Todo dia</h3>Culto da manhã às 7h30 e programa da noite às 20h, na Arena.</div>
@@ -397,6 +399,51 @@ main{padding:16px 0 40px}
 .qz .bar2{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.qz .bar2 i{display:block;height:100%;background:var(--or)}
 .qz .fb{min-height:24px;font-weight:800;margin:4px 0 10px}
 </style>
+<style>
+.gm{display:flex;align-items:center;gap:14px;background:#14261a;color:#fff;border-radius:20px;padding:16px;border:3px solid #ffd23f;text-decoration:none}
+.gm b{display:block;font:400 24px/1.05 "Lilita One",sans-serif;color:#ffd23f}.gm small{color:#cfe;font-weight:700}
+.gm i{font-style:normal;font-size:44px}
+.uw{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.uw h3{font:400 24px/1.1 "Lilita One",sans-serif;margin:0 0 4px}
+.uh{display:flex;align-items:center;gap:10px;background:var(--blk);color:#fff;border-radius:16px;padding:12px 14px;margin-top:14px}
+.uh b{flex:1;font:400 24px "Lilita One",sans-serif;color:var(--or)}.uh button{min-height:40px;border:0;border-radius:10px;background:#333;color:#fff;font-weight:800;padding:0 12px}
+.ut{display:flex;gap:6px;margin:12px 0 8px}.ut button{flex:1;min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:800}
+.ut button[aria-selected=true]{background:var(--or);border-color:var(--or);color:#111}
+.chat{height:min(56vh,460px);overflow-y:auto;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.msg{max-width:82%;align-self:flex-start;background:var(--bg);border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:15px;word-wrap:break-word}
+.msg b{display:block;font-size:12px;color:var(--ord)}.msg time{font-size:11px;color:var(--mut);margin-left:6px}
+.msg.eu{align-self:flex-end;background:var(--or);color:#111;border-radius:14px 14px 4px 14px}.msg.eu b{color:#111}.msg.eu time{color:#3a2200}
+.msg.dir{border:2px solid var(--blk)}
+.cin{display:flex;gap:8px;margin-top:8px}.cin input{flex:1;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+.cin button{min-width:84px;border:0;border-radius:14px;background:var(--or);color:#111;font-weight:800;font-size:16px}
+.mb{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 2px;font-weight:700}.mb small{margin-left:auto;color:var(--ord);font-weight:800}
+</style>
+<section class="view" id="v-un" hidden>
+  <h2 class="sec">Games</h2>
+  <a class="gm" href="https://oasis11092.github.io/Excelencia-games/" target="_blank" rel="noopener"><i aria-hidden="true">🎮</i><span><b>Macacada Games</b><small>Os joguinhos do clube: corrida, kart, memória, desenha e adivinha e muito mais. Precisa de internet.</small></span></a>
+
+  <h2 class="sec" style="margin-top:22px">Espaço da unidade</h2>
+  <div id="un-out" class="uw">
+    <h3>🛡️ Entrar na minha unidade</h3>
+    <p class="sub" style="margin:0 0 10px">Peça o código da unidade para o seu conselheiro.</p>
+    <div class="frm" style="margin:0">
+      <label for="un-u">Unidade</label><select id="un-u"><option value="">Escolha</option><option>Raptors</option><option>Trovão</option><option>Gaviões</option><option>Everest</option><option>Coala</option><option>Panda</option><option>Pantera</option></select>
+      <label for="un-c">Código da unidade</label><input id="un-c" type="password" inputmode="numeric" maxlength="12" autocomplete="off">
+      <button class="big" id="un-go">Entrar</button>
+      <p id="un-m" role="status" style="margin:0;font-weight:800;min-height:22px"></p>
+    </div>
+  </div>
+  <div id="un-in" hidden>
+    <div class="uh"><span aria-hidden="true" style="font-size:26px">🛡️</span><b id="un-nm"></b><button id="un-sair">Sair</button></div>
+    <div class="ut" role="tablist"><button role="tab" data-ut="chat" aria-selected="true">💬 Chat</button><button role="tab" data-ut="mem" aria-selected="false">👥 Quem é</button></div>
+    <div id="ut-chat">
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="cin"><input id="cmsg" maxlength="300" placeholder="Escreva uma mensagem" aria-label="Mensagem" autocomplete="off" enterkeyhint="send"><button id="csend">Enviar</button></div>
+      <p style="font-size:13px;color:var(--mut);margin:8px 0 0" id="cinfo">Respeito sempre, sem palavrão e sem brigas. A diretoria pode ler o chat.</p>
+    </div>
+    <div id="ut-mem" hidden><div id="mem"></div><p class="sub" style="margin-top:10px">Aparece quem fez o cadastro na aba Eu ⭐.</p></div>
+  </div>
+</section>
 <section class="view" id="v-eu" hidden>
   <h2 class="sec">Meu crachá</h2>
   <p class="sub">Se você se perder, mostre esta tela para alguém da organização.</p>
@@ -653,6 +700,42 @@ async function avisos(){let l=ls.get('mac-avisos',[]);
  el.hidden=false;el.innerHTML='<h3>📣 Avisos da diretoria</h3>'+l.map(a=>`<div><time>${new Date(a.criado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${a.autor?' · '+esc(a.autor):''}</time>${esc(a.texto)}</div>`).join('')}
 avisos();setInterval(avisos,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)avisos()});addEventListener('online',avisos);
 renderSelos();
+
+// ===== Espaço da unidade =====
+{
+const SBU={u:'https://seapfulpissjbbftoorj.supabase.co',k:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNlYXBmdWxwaXNzamJiZnRvb3JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MzYxNTgsImV4cCI6MjExMjQxMjE1OH0.peRlcdtP02UsGrYAnRaL2jI-KGsEu8SanKR7H7Yh_68'};
+const call=async(f,b)=>{const r=await fetch(`${SBU.u}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:SBU.k,Authorization:'Bearer '+SBU.k,'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error((j&&j.message)||'erro');e.http=true;throw e}return j};
+let U=ls.get('mac-un',null),last=0,msgs=[],timer=null,aba='chat';
+$('#un-u').value=(U&&U.u)||ls.get('mac-unid','');
+const hm=d=>new Date(d).toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'});
+const dia=d=>new Date(d).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit'});
+function eu(){return (ls.get('mac-nome','')||'').trim()}
+function show(){const ok=!!U;$('#un-out').hidden=ok;$('#un-in').hidden=!ok;if(ok){$('#un-nm').textContent=U.u;msgs=ls.get('mac-chat-'+U.u,[]);last=msgs.length?msgs[msgs.length-1].id:0;render();ler();loop()}else stop()}
+function render(){const c=$('#chat'),fim=c.scrollHeight-c.scrollTop-c.clientHeight<60;let d0='';
+ c.innerHTML=msgs.length?msgs.map(m=>{const d=dia(m.criado_em),sep=d!==d0?`<div style="align-self:center;font-size:12px;color:var(--mut);font-weight:800">${d}</div>`:'';d0=d;const me=m.autor===eu();const dir=/diretoria/i.test(m.autor);
+  return sep+`<div class="msg${me?' eu':''}${dir?' dir':''}"><b>${esc(m.autor)}${dir?' 📣':''}</b>${esc(m.texto)}<time>${hm(m.criado_em)}</time></div>`}).join(''):'<p style="margin:auto;color:var(--mut);text-align:center">Nenhuma mensagem ainda.<br>Mande um oi para a sua unidade! 👋</p>';
+ if(fim||!c.dataset.ok){c.scrollTop=c.scrollHeight;c.dataset.ok=1}}
+async function ler(){if(!U)return;try{const n=await call('campori_chat_ler',{p_unidade:U.u,p_codigo:U.c,p_depois:last});if(n&&n.length){msgs=msgs.concat(n).slice(-120);last=msgs[msgs.length-1].id;ls.set('mac-chat-'+U.u,msgs.slice(-60));render()}$('#cinfo').textContent='Respeito sempre, sem palavrão e sem brigas. A diretoria pode ler o chat.'}
+ catch(e){if(e.http&&/codigo/i.test(e.message)){U=null;ls.set('mac-un',null);$('#un-m').textContent='O código da unidade mudou. Peça o novo ao conselheiro.';show()}else $('#cinfo').textContent='📴 Sem internet agora. As mensagens chegam quando voltar o sinal.'}}
+function loop(){stop();timer=setInterval(()=>{if(!document.hidden&&!$('#v-un').hidden&&aba==='chat')ler()},4000)}
+function stop(){if(timer)clearInterval(timer);timer=null}
+$('#un-go').addEventListener('click',async()=>{const u=$('#un-u').value,c=$('#un-c').value.trim();if(!u||!c){$('#un-m').textContent='Escolha a unidade e digite o código.';return}
+ $('#un-m').textContent='Conferindo…';try{const ok=await call('campori_un_entrar',{p_unidade:u,p_codigo:c});if(ok){U={u,c};ls.set('mac-un',U);$('#un-c').value='';$('#un-m').textContent='';show();toast('🛡️ Bem-vindo à unidade '+u+'!')}else $('#un-m').textContent='Código errado. Confira com o conselheiro.'}
+ catch(e){$('#un-m').textContent='Precisa de internet para entrar.'}});
+$('#un-sair').addEventListener('click',()=>{if(confirm('Sair do espaço da unidade?')){U=null;ls.set('mac-un',null);show()}});
+async function enviar(){const t=$('#cmsg').value.trim();if(!t||!U)return;const a=eu();if(!a){toast('Coloque seu nome no crachá (aba Eu ⭐) para usar o chat.');document.querySelector('nav [data-v="eu"]').click();return}
+ $('#csend').disabled=true;try{await call('campori_chat_enviar',{p_unidade:U.u,p_codigo:U.c,p_autor:a,p_texto:t});$('#cmsg').value='';await ler()}
+ catch(e){toast(/devagar/.test(e.message)?'Calma! Espere um pouquinho para mandar de novo.':e.http?'Não deu para enviar.':'Sem internet agora. Tente de novo depois.')}
+ finally{$('#csend').disabled=false;$('#cmsg').focus()}}
+$('#csend').addEventListener('click',enviar);$('#cmsg').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();enviar()}});
+document.querySelectorAll('[data-ut]').forEach(b=>b.addEventListener('click',async()=>{aba=b.dataset.ut;document.querySelectorAll('[data-ut]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#ut-chat').hidden=aba!=='chat';$('#ut-mem').hidden=aba!=='mem';
+ if(aba==='mem'){$('#mem').innerHTML='<p class="sub">Carregando…</p>';try{const l=await call('campori_un_membros',{p_unidade:U.u,p_codigo:U.c});ls.set('mac-mem-'+U.u,l);mostraMem(l)}catch(e){mostraMem(ls.get('mac-mem-'+U.u,[]),true)}}else{ler()}}));
+function mostraMem(l,off){const I={'Capitão':'⭐','Conselheiro':'🧭','Conselheiro associado':'🧭','Secretário':'📋','Desbravador':'🐒'};
+ $('#mem').innerHTML=(off?'<p class="sub">📴 Sem internet: lista da última vez.</p>':'')+(l.length?l.map(x=>`<div class="mb"><span aria-hidden="true">${I[x.funcao]||'🔹'}</span>${esc(x.nome)}<small>${x.funcao==='Desbravador'?'':esc(x.funcao)}</small></div>`).join(''):'<p class="sub">Ninguém da unidade fez o cadastro ainda.</p>')}
+document.querySelector('nav [data-v="un"]').addEventListener('click',()=>{if(U)setTimeout(()=>{ler();const c=$('#chat');c.scrollTop=c.scrollHeight},50)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&U)ler()});
+show();
+}
 
 $('#m3o').addEventListener('click',()=>{try{const sh=window.parent;if(sh!==window&&sh.document.getElementById('omega-shell')){sh.postMessage({omega:'fullmap'},location.origin);return}}catch(e){}
  const box=$('#m3');if(!box.firstChild){const f=document.createElement('iframe');f.src='mapa3d.html#full';f.title='Mapa 3D';box.append(f)}box.hidden=false});
