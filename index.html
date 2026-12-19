@@ -59,10 +59,10 @@ iframe[hidden]{display:none}
 {
 const ids=['criancada','diretoria'];
 const H='104f1c11615606f3c3c4362327209da62cfd9a28c80c9a40464a321510e05c61';
-let mem=false;const ok=()=>{if(mem)return true;try{return localStorage.getItem('omega-dir')===H}catch(e){return false}};
+let mem=false;const ok=()=>{if(mem)return true;try{return sessionStorage.getItem('omega-dir')===H}catch(e){return false}};
 async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('omega:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 document.getElementById('pwf').addEventListener('submit',async e=>{e.preventDefault();const i=document.getElementById('pwi');
- if(await hash(i.value.trim())===H){mem=true;try{localStorage.setItem('omega-dir',H)}catch(_){}i.value='';document.getElementById('pwe').textContent='';show('diretoria')}
+ if(await hash(i.value.trim())===H){mem=true;try{sessionStorage.setItem('omega-dir',H)}catch(_){}i.value='';document.getElementById('pwe').textContent='';show('diretoria')}
  else{document.getElementById('pwe').textContent='Senha errada. Tente de novo.';i.select()}});
 function show(v){
  if(!ids.includes(v))v='criancada';
@@ -70,7 +70,7 @@ function show(v){
  if(v==='diretoria'&&!ok()){ids.forEach(x=>{document.getElementById('t-'+x).setAttribute('aria-selected',x===v);document.getElementById('f-'+x).hidden=true});pw.hidden=false;setTimeout(()=>document.getElementById('pwi').focus(),50);return}
  pw.hidden=true;
  ids.forEach(x=>{const on=x===v;document.getElementById('t-'+x).setAttribute('aria-selected',on);const f=document.getElementById('f-'+x);f.hidden=!on;if(on&&!f.getAttribute('src'))f.src=x+'.html'});
- try{localStorage.setItem('omega-area',v)}catch(e){}
+ try{localStorage.setItem('omega-area',v==='diretoria'?'criancada':v)}catch(e){}
 }
 ids.forEach(x=>document.getElementById('t-'+x).addEventListener('click',()=>{show(x);if(location.hash!=='#'+x)history.replaceState(null,'','#'+x)}));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
