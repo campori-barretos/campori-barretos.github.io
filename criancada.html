@@ -43,13 +43,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
     </div>
     <img class="m" src="macacada.webp" alt="Macacada Excelência">
   </div>
+  <p id="cdl" style="margin:16px 0 -8px;font-weight:800;color:#ff6a00">Faltam para a saída da Lapa · 11/01 às 4h</p>
   <div class="cd" id="cd"></div>
 </div></header>
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
-nav .wrap{display:flex;gap:4px;padding-block:8px}
-nav button{flex:1;min-height:46px;border:0;border-radius:12px;background:none;font-weight:800;font-size:13px;color:var(--mut);padding:0 2px}
+nav .wrap{display:flex;gap:4px;padding-block:8px;overflow-x:auto;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;min-width:54px;min-height:46px;border:0;border-radius:12px;background:none;font-weight:800;font-size:13px;color:var(--mut);padding:0 2px}
 nav button[aria-selected=true]{background:var(--blk);color:var(--or)}
 main{padding:16px 0 40px}
 .view[hidden]{display:none}
@@ -66,6 +67,7 @@ main{padding:16px 0 40px}
   <button role="tab" data-v="mapas">Acampa</button>
   <button role="tab" data-v="saude">Saúde</button>
   <button role="tab" data-v="legal">Dicas</button>
+  <button role="tab" data-v="eu">Eu ⭐</button>
 </div></nav>
 
 <main class="wrap">
@@ -85,6 +87,19 @@ main{padding:16px 0 40px}
 .soon{border:2px dashed var(--or);border-radius:18px;padding:14px 16px;font-size:15px;color:var(--mut)}
 </style>
 <section class="view" id="v-dias">
+  <style>
+  .hoje{background:var(--blk);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:14px;border:3px solid var(--or)}
+  .hoje small{display:block;color:var(--or);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+  .hoje h3{font-size:24px;margin-top:2px}
+  .hoje .ag{margin-top:10px;background:var(--or);color:#111;border-radius:12px;padding:10px 12px;font-weight:800}
+  .hoje .ag em{display:block;font-style:normal;font-size:13px;font-weight:700}
+  .hoje ul{margin:8px 0 0;padding-left:18px;color:#ddd;font-size:15px}
+  .avs{background:var(--card);border:2px solid var(--or);border-radius:18px;padding:12px 16px;margin-bottom:14px}
+  .avs h3{font-size:20px}.avs div{border-top:1px solid var(--line);padding:8px 0}.avs div:first-of-type{border-top:0}
+  .avs time{display:block;font-size:12px;color:var(--mut);font-weight:800}
+  </style>
+  <div class="hoje" id="hoje" aria-live="polite"></div>
+  <div class="avs" id="avs" hidden></div>
   <h2 class="sec">O que vai rolar</h2>
   <p class="sub">A programação completa ainda não saiu. Aqui está o que já sabemos.</p>
   <div class="todo"><h3>Todo dia</h3>Culto da manhã às 7h30 e programa da noite às 20h, na Arena.</div>
@@ -262,9 +277,7 @@ main{padding:16px 0 40px}
   <div class="cartao">
     <h3>Se eu me perder</h3>
     <ol style="margin:8px 0 0;padding-left:20px"><li>Pare e fique perto de algo fácil de ver.</li><li>Procure alguém da organização (crachá do Campori) ou vá à Ouvidoria, no centro do parque.</li><li>Diga: "Sou do Clube Excelência da Criação, ASP, União Sul, lote ASP-50."</li></ol>
-    <label for="cc1">Nome do meu conselheiro</label><input id="cc1" maxlength="40">
-    <label for="cc2">Telefone de um líder</label><input id="cc2" maxlength="20" inputmode="tel">
-    <p style="font-size:13px">Fica salvo neste celular. Copie também num papel dentro do crachá.</p>
+    <button type="button" class="vaieu" data-ir="eu" style="margin-top:12px;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--or);color:#111;font-weight:800">Ver o meu crachá</button>
   </div>
 
   <h2 class="sec" style="margin-top:20px">Barraca nota 10</h2>
@@ -353,6 +366,69 @@ main{padding:16px 0 40px}
 
   <div class="card"><h3>Mais dicas</h3><ul><li>Encha a garrafa toda vez que passar por um bebedouro.</li><li>Fique na sombra nos horários mais quentes, quando puder.</li><li>Roupa leve e clara ajuda.</li><li>Viu um colega vermelho ou tonto? Chame um líder.</li></ul></div>
 </section>
+<style>
+.crc{background:var(--blk);color:#fff;border-radius:20px;padding:16px;border:4px solid var(--or);position:relative;overflow:hidden}
+.crc .tp{display:flex;align-items:center;gap:10px}.crc .tp img{width:54px;height:auto}
+.crc .tp small{display:block;font-size:12px;color:#ccc;line-height:1.3}
+.crc .nm{font:400 34px/1.05 "Lilita One",sans-serif;color:var(--or);margin:12px 0 2px;word-break:break-word}
+.crc .un{font-weight:800;font-size:18px}
+.crc .lt{margin-top:10px;background:#222;border-radius:12px;padding:10px 12px;font-size:15px}
+.crc .ch{margin-top:10px;background:var(--or);color:#111;border-radius:12px;padding:10px 12px;font-weight:800}
+.crc .ch a{color:#111;font-size:22px;display:block}
+.crc.full{position:fixed;inset:0;z-index:90;border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:24px;font-size:20px}
+.crc.full .nm{font-size:48px}.crc .fx{display:none}.crc.full .fx{display:block;position:absolute;top:12px;right:12px;min-width:48px;min-height:48px;border:0;border-radius:12px;background:#333;color:#fff;font-size:22px}
+.frm{display:grid;gap:8px;margin:12px 0}
+.frm label{font-weight:800;font-size:14px}
+.frm input,.frm select{font:inherit;font-size:16px;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;width:100%}
+.big{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--or);color:#111;font-weight:800;font-size:16px}
+.big.alt{background:var(--blk);color:var(--or)}
+.selos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:8px 0 6px}
+.selo{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:10px 6px;text-align:center;font-size:13px;font-weight:800;color:var(--mut)}
+.selo i{display:block;font-style:normal;font-size:34px;filter:grayscale(1);opacity:.35}
+.selo.on{border:2px solid var(--or);color:var(--ink);background:light-dark(#fff1e4,#2a1a0c)}.selo.on i{filter:none;opacity:1}
+.cz{display:grid;gap:8px;margin:8px 0}
+.cz div{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700}
+.cz div.on{border-color:var(--or)}.cz b{margin-left:auto;font-size:13px;color:var(--ord)}
+.qz{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.qz .pq{font:400 22px/1.2 "Lilita One",sans-serif;margin:6px 0 12px}
+.qz .op{display:block;width:100%;text-align:left;min-height:50px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 14px;margin-bottom:8px;font-weight:700}
+.qz .op.certo{background:#2e9b4f;border-color:#2e9b4f;color:#fff}.qz .op.errado{background:#c0392b;border-color:#c0392b;color:#fff}
+.qz .bar2{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.qz .bar2 i{display:block;height:100%;background:var(--or)}
+.qz .fb{min-height:24px;font-weight:800;margin:4px 0 10px}
+</style>
+<section class="view" id="v-eu" hidden>
+  <h2 class="sec">Meu crachá</h2>
+  <p class="sub">Se você se perder, mostre esta tela para alguém da organização.</p>
+  <div class="crc" id="crc">
+    <button class="fx" id="crx" aria-label="Fechar crachá">×</button>
+    <div class="tp"><img src="brasao.webp" alt=""><div><b>Clube Excelência da Criação</b><small>Lapa-PR · ASP · União Sul Brasileira</small></div></div>
+    <div class="nm" id="c-nm">Seu nome</div>
+    <div class="un" id="c-un">Unidade</div>
+    <div class="lt">Acampamento: <b>lote ASP-50</b> · Camping da USB (Campo do Biê) · Cozinha USB-131</div>
+    <div class="ch" id="c-ch">Se me achar, avise meu conselheiro.</div>
+  </div>
+  <button class="big alt" id="crf" style="margin-top:10px">Mostrar em tela cheia</button>
+  <div class="frm">
+    <label for="f-nm">Meu nome</label><input id="f-nm" maxlength="30" autocomplete="off">
+    <label for="f-un">Minha unidade</label><select id="f-un"><option value="">Escolha</option><option>Raptors</option><option>Trovão</option><option>Gaviões</option><option>Everest</option><option>Coala</option><option>Panda</option><option>Pantera</option></select>
+    <label for="cc1">Nome do meu conselheiro</label><input id="cc1" maxlength="40" autocomplete="off">
+    <label for="cc2">Telefone de um líder</label><input id="cc2" maxlength="20" inputmode="tel" autocomplete="off">
+    <small style="color:var(--mut)">Fica salvo só neste celular. Copie também num papel dentro do crachá de verdade.</small>
+  </div>
+
+  <h2 class="sec" style="margin-top:22px">Meus selos</h2>
+  <p class="sub" id="selcnt"></p>
+  <div class="selos" id="selos"></div>
+
+  <h2 class="sec" style="margin-top:22px">Caça ao tesouro</h2>
+  <p class="sub">Abra o mapa 3D, toque num lugar, depois em <b>Entrar no mapa</b> e leve o boneco até lá. Chegou? Ganha o selo!</p>
+  <div class="cz" id="caca"></div>
+  <button class="big" id="cz3">Abrir o mapa 3D</button>
+
+  <h2 class="sec" style="margin-top:22px">Quiz do Desbravador</h2>
+  <p class="sub">10 perguntas. Acertou 7 ou mais? Ganha o selo Sabichão.</p>
+  <div class="qz" id="qz"></div>
+</section>
 </main>
 <div class="zoom" id="zoom" hidden><img id="zimg" alt="Mapa aumentado"><button id="zx" aria-label="Fechar">×</button></div>
 
@@ -416,9 +492,10 @@ const h=hoje();
 $('#dias').innerHTML=dias.map(d=>`<div class="dia${d.big?' big':''}${d.n===h?' hoje':''}"><div class="n"><small>${d.w}</small><b>${d.n}</b></div><div><h3>${d.t}</h3><ul>${d.i.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
 
 function cd(){
- const t=new Date(),open=new Date('2027-01-12T00:00:00-03:00'),fim=new Date('2027-01-17T23:59:00-03:00'),el=$('#cd');
+ const t=new Date(),open=new Date('2027-01-11T04:00:00-03:00'),fim=new Date('2027-01-17T23:59:00-03:00'),el=$('#cd');
  if(t<open){const ms=open-t;el.className='cd';el.innerHTML=[[Math.floor(ms/864e5),'dias'],[Math.floor(ms%864e5/36e5),'horas'],[Math.floor(ms%36e5/6e4),'minutos']].map(([v,l])=>`<div><strong>${v}</strong><em>${l}</em></div>`).join('')}
  else{el.className='cdm';el.textContent=t>fim?'Campori encerrado. Sempre Desbravador!':'Estamos no Campori! Confira o dia de hoje abaixo.'}
+ {const l=document.getElementById('cdl');if(l)l.hidden=!(t<open)}
 }
 cd();setInterval(cd,60000);
 
@@ -432,6 +509,7 @@ function itens(){return [...mochila.map(([t,p,c],i)=>({id:String(i),t,p,c,m:0}))
 function mo(){
  const all=itens(),feito=all.filter(x=>ok[x.id]).length;
  $('#cnt').textContent=feito===all.length&&all.length?`Mochila pronta! ${feito} de ${all.length}`:`${feito} de ${all.length} prontos`;
+ if(feito===all.length&&all.length)setTimeout(()=>{try{ganhar('mochila')}catch(e){}});
  $('#pb').style.width=(all.length?feito/all.length*100:0)+'%';
  $('#mochila').innerHTML=cats.map((c,ci)=>{const l=all.filter(x=>x.c===ci);if(!l.length)return'';
   return `<div class="cat">${c}<small>${l.filter(x=>ok[x.id]).length}/${l.length}</small></div>`+l.map(x=>`<label class="chk${ok[x.id]?' ok':''}"><input type="checkbox" data-i="${x.id}" ${ok[x.id]?'checked':''}><span>${esc(x.t)}${x.m?'<em class="meu">meu</em>':''}${x.p?`<small>${x.p}</small>`:''}</span>${x.m?`<button type="button" class="x" data-del="${x.id}" aria-label="Tirar ${esc(x.t)}">×</button>`:''}</label>`).join('')}).join('');
@@ -446,21 +524,110 @@ mo();
 const barraca=['Colchão e saco de dormir arrumados','Bíblia aberta em cima do colchão','Mochila fechada no fundo da barraca','Roupa suja dentro da sacola','Nada jogado no chão','Calçados enfileirados do lado de fora','Lixo levado para a lixeira','Toalha no varal, não na barraca'];
 $('#barraca').innerHTML=barraca.map(b=>`<li>${b}</li>`).join('');
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-['cc1','cc2'].forEach(id=>{const el=$('#'+id);el.value=ls.get('mac-'+id,'');el.addEventListener('input',()=>ls.set('mac-'+id,el.value))});
+
 const dia=()=>new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo'}).format(new Date());
 const hm2=d=>d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
 function sol(){const t=ls.get('mac-sol',0);if(!t){$('#solinfo').textContent='Ainda não marcou hoje.';return}
  const a=new Date(t),prox=new Date(t+2*36e5),agora=Date.now();
  $('#solinfo').textContent=dia()!==new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo'}).format(a)?'Ainda não marcou hoje.':(agora>=prox.getTime()?`Passou às ${hm2(a)}. Hora de passar de novo!`:`Passou às ${hm2(a)}. Próxima às ${hm2(prox)}.`)}
-$('#passei').addEventListener('click',()=>{ls.set('mac-sol',Date.now());sol()});
+$('#passei').addEventListener('click',()=>{ls.set('mac-sol',Date.now());sol();try{ganhar('sol')}catch(e){}});
 sol();setInterval(sol,60000);
 const META=6;
 function agua(){let a=ls.get('mac-agua',{d:'',n:0});if(a.d!==dia())a={d:dia(),n:0};
  $('#agua').innerHTML=Array.from({length:8},(_,i)=>`<button aria-pressed="${i<a.n}" data-n="${i+1}" aria-label="${i+1} garrafinhas"><span>${i+1}</span></button>`).join('');
  const l=(a.n*0.5).toLocaleString('pt-BR');
+ if(a.n>=META)setTimeout(()=>ganhar('agua'));
  $('#aguainfo').textContent=a.n>=META?`${l} litros hoje. Mandou bem! Continue bebendo.`:`${l} litro${a.n<=2?'':'s'} hoje · faltam ${META-a.n} garrafinhas para a meta do dia (${META}).`;}
 $('#agua').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;let a=ls.get('mac-agua',{d:'',n:0});if(a.d!==dia())a={d:dia(),n:0};const n=+b.dataset.n;a.n=a.n===n?n-1:n;ls.set('mac-agua',a);agua()});
 agua();
+
+
+// ===== Eu: crachá, selos, caça, quiz, hoje, avisos =====
+const SELOS=[
+ ['mapa-a nossa cozinha','🍳','Cozinha'],['mapa-o banheiro','🚿','Banheiro'],['mapa-o ponto de saúde','➕','Posto de saúde'],['mapa-a Arena','🏟️','Arena'],
+ ['mapa-o hospital','🏥','Hospital'],['mapa-a EXPO','🛍️','EXPO'],['mapa-o Berrantão','📯','Berrantão'],['mapa-o Portão G','🚪','Portão G'],
+ ['quiz','🧠','Sabichão'],['agua','💧','Hidratado'],['sol','🧴','Protegido'],['mochila','🎒','Mochila pronta'],['cracha','🪪','Crachá pronto']];
+const getS=()=>ls.get('mac-selos',{});
+function ganhar(k){const s=getS();if(s[k])return;s[k]=Date.now();ls.set('mac-selos',s);renderSelos();const it=SELOS.find(x=>x[0]===k);if(it)toast(`${it[1]} Selo novo: ${it[2]}!`)}
+function toast(t){let d=$('#toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:95;background:#111;color:#ff6a00;border:2px solid #ff6a00;border-radius:14px;padding:12px 18px;font-weight:800;max-width:90%;text-align:center';document.body.append(d)}d.textContent=t;d.hidden=false;clearTimeout(d._t);d._t=setTimeout(()=>d.hidden=true,3500)}
+function renderSelos(){const s=getS(),n=SELOS.filter(x=>s[x[0]]).length;
+ $('#selcnt').textContent=n===SELOS.length?`Todos os ${n} selos! Você é um Desbravador nota 10!`:`${n} de ${SELOS.length} selos. Continue!`;
+ $('#selos').innerHTML=SELOS.map(([k,i,t])=>`<div class="selo${s[k]?' on':''}"><i aria-hidden="true">${i}</i>${t}</div>`).join('');
+ $('#caca').innerHTML=SELOS.filter(x=>x[0].startsWith('mapa-')).map(([k,i,t])=>`<div class="${s[k]?'on':''}"><span aria-hidden="true">${i}</span>${t}<b>${s[k]?'Achei! ✓':'Falta'}</b></div>`).join('')}
+addEventListener('storage',e=>{if(e.key==='mac-selos')renderSelos()});
+addEventListener('focus',renderSelos);
+// crachá
+const fNm=$('#f-nm'),fUn=$('#f-un');
+fNm.value=ls.get('mac-nome','');fUn.value=ls.get('mac-unid','');
+['cc1','cc2'].forEach(id=>{$('#'+id).value=ls.get('mac-'+id,'')});
+function cracha(){const nm=fNm.value.trim(),un=fUn.value,c1=$('#cc1').value.trim(),c2=$('#cc2').value.trim();
+ $('#c-nm').textContent=nm||'Seu nome';$('#c-un').textContent=un?'Unidade '+un:'Unidade';
+ const ch=$('#c-ch');ch.textContent='';ch.append(c1?`Meu conselheiro: ${c1}`:'Se me achar, avise meu conselheiro.');
+ if(c2){const a=document.createElement('a');a.href='tel:'+c2.replace(/[^\d+]/g,'');a.textContent=c2;ch.append(a)}
+ if(nm&&un&&c1&&c2)ganhar('cracha')}
+fNm.addEventListener('input',()=>{ls.set('mac-nome',fNm.value);cracha()});fUn.addEventListener('change',()=>{ls.set('mac-unid',fUn.value);cracha()});
+['cc1','cc2'].forEach(id=>$('#'+id).addEventListener('input',()=>{ls.set('mac-'+id,$('#'+id).value);cracha()}));
+$('#crf').addEventListener('click',()=>{$('#crc').classList.add('full');$('#crx').focus()});
+$('#crx').addEventListener('click',()=>$('#crc').classList.remove('full'));
+cracha();
+$('#cz3').addEventListener('click',()=>$('#m3o').click());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b)document.querySelector(`nav [data-v="${b.dataset.ir}"]`).click()});
+// quiz
+const QZ=[
+ ['Qual é o lema do Desbravador?',['O amor de Cristo me motiva','Sempre alerta','Servir com alegria'],0],
+ ['Qual é o alvo do Desbravador?',['A mensagem do advento a todo o mundo em minha geração','Ganhar todos os troféus','Fazer todas as especialidades'],0],
+ ['Quantos itens tem a Lei do Desbravador?',['8','10','5'],0],
+ ['No Voto, prometemos ser:',['Puro, bondoso e leal','Forte, rápido e esperto','Alegre, calmo e quieto'],0],
+ ['Qual destes faz parte da Lei do Desbravador?',['Ter sempre um cântico no coração','Ganhar sempre','Dormir cedo todo dia'],0],
+ ['Em que cidade é o VI Campori?',['Barretos-SP','Curitiba-PR','Lapa-PR'],0],
+ ['Qual é a edição do nosso clube no Campori?',['Ômega','Alfa','Beta'],0],
+ ['Qual é o número do nosso lote?',['ASP-50','ASP-51','USB-131'],0],
+ ['Em que dia o nosso clube faz as provas?',['Quinta, 14/01','Terça, 12/01','Domingo, 17/01'],0],
+ ['Que horas a nossa Fanfarra toca na Arena?',['9h42 de quarta','20h de sábado','7h30 de terça'],0],
+ ['Em que dia usamos o uniforme de gala?',['Sábado','Quarta','Domingo'],0],
+ ['De quanto em quanto tempo passar protetor solar?',['A cada 2 horas','Só de manhã','Uma vez por semana'],0],
+ ['Qual é a meta de garrafinhas de água por dia?',['6','2','12'],0],
+ ['Como deve ficar a Bíblia na inspeção da barraca?',['Aberta em cima do colchão','Dentro da mochila','Embaixo do travesseiro'],0],
+ ['Se você se perder, o que fazer primeiro?',['Parar e ficar perto de algo fácil de ver','Correr procurando o clube','Sair do parque'],0],
+ ['Com quem você pode andar pelo parque?',['Com a unidade ou em dupla, avisando o conselheiro','Sozinho, se for rápido','Com qualquer pessoa'],0],
+ ['Qual é a estátua gigante do Parque do Peão?',['Monumento ao Peão','Cristo Redentor','Estátua do Boi'],0],
+ ['Qual é o formato da Arena de Barretos?',['Ferradura','Quadrado','Triângulo'],0],
+ ['Qual é o mascote do nosso clube?',['Macaco','Leão','Águia'],0],
+ ['Qual é o nome do nosso clube?',['Excelência da Criação','Guará','Valores de Cristo'],0],
+ ['Que horas é o culto da manhã, todo dia?',['7h30','5h','11h'],0],
+ ['Pode entrar em barraca de outro clube?',['Não','Sim, se estiver aberta','Só à noite'],0]];
+let qs=null,qi=0,qp=0;
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function qStart(){qs=mix(QZ).slice(0,10).map(([p,o,c])=>{const ops=mix(o.map((t,i)=>({t,ok:i===c})));return{p,ops}});qi=0;qp=0;qShow()}
+function qHome(){const b=ls.get('mac-quiz',0);$('#qz').innerHTML=`<p style="margin:0 0 12px">${b?`Seu recorde: <b>${b} de 10</b>.`:'Teste o que você sabe sobre os Desbravadores e o Campori.'}</p><button class="big" id="qgo">${b?'Jogar de novo':'Começar o quiz'}</button>`;$('#qgo').onclick=qStart}
+function qShow(){const q=qs[qi];$('#qz').innerHTML=`<div class="bar2"><i style="width:${qi*10}%"></i></div><small style="color:var(--mut);font-weight:800">Pergunta ${qi+1} de 10 · ${qp} acertos</small><div class="pq">${esc(q.p)}</div>${q.ops.map((o,i)=>`<button class="op" data-o="${i}">${esc(o.t)}</button>`).join('')}<div class="fb" id="qfb" role="status"></div>`;
+ $('#qz').querySelectorAll('.op').forEach(b=>b.onclick=()=>{const o=q.ops[+b.dataset.o];$('#qz').querySelectorAll('.op').forEach((x,i)=>{x.disabled=true;if(q.ops[i].ok)x.classList.add('certo')});
+  if(o.ok){qp++;$('#qfb').textContent='Acertou! 🎉'}else{b.classList.add('errado');$('#qfb').textContent='Quase! A certa está em verde.'}
+  setTimeout(()=>{qi++;qi<10?qShow():qEnd()},1300)})}
+function qEnd(){const b=Math.max(qp,ls.get('mac-quiz',0));ls.set('mac-quiz',b);if(qp>=7)ganhar('quiz');
+ $('#qz').innerHTML=`<div class="pq">Você acertou ${qp} de 10!</div><p>${qp>=7?'Mandou muito bem! Selo Sabichão garantido. 🧠':'Treine mais um pouco e tente de novo. Precisa de 7 para o selo.'}</p><button class="big" id="qgo">Jogar de novo</button>`;$('#qgo').onclick=qStart}
+qHome();
+// hoje
+const SAIDA=new Date('2027-01-11T04:00:00-03:00');
+function hojeCard(){const t=new Date(),d=+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric'}).format(t),m=+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',month:'numeric'}).format(t),y=+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',year:'numeric'}).format(t);
+ const el=$('#hoje'),hm=+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'numeric',hourCycle:'h23'}).format(t)*60+ +new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',minute:'numeric'}).format(t);
+ if(t<SAIDA&&!(y===2027&&m===1&&d===11)){const dd=Math.floor((SAIDA-t)/864e5);el.innerHTML=`<small>Hoje no Campori</small><h3>${dd<1?'É amanhã! 🚌':`Faltam ${dd} dia${dd>1?'s':''} para a viagem`}</h3><div class="ag">Saída da Lapa: segunda, 11/01, às 4h da manhã<em>Durma cedo na noite anterior e deixe a mochila pronta.</em></div>`;return}
+ if(y===2027&&m===1&&d===11){el.innerHTML=`<small>Hoje · segunda 11/01</small><h3>Dia da viagem! 🚌</h3><div class="ag">${hm<240?'Saída às 4h da manhã':'Estamos na estrada para Barretos'}<em>Fique com sua unidade e obedeça o conselheiro no ônibus.</em></div>`;return}
+ const dia=dias.find(x=>y===2027&&m===1&&x.n===d);
+ if(!dia){el.innerHTML=`<small>Campori encerrado</small><h3>Sempre Desbravador! 🧡</h3><div class="ag">Obrigado por viver o VI Campori com a Macacada.</div>`;return}
+ const tm=[{h:450,t:'Culto da manhã na Arena'},{h:1200,t:'Programa da noite na Arena'}];
+ dia.i.forEach(x=>{const k=x.match(/<b>(\d{1,2})h(\d{2})?<\/b>\s*·\s*(.*)/);if(k)tm.push({h:+k[1]*60+(+k[2]||0),t:k[3].replace(/<[^>]+>/g,'')})});
+ tm.sort((a,b)=>a.h-b.h);const nx=tm.find(x=>x.h>=hm-10);const f=h=>`${Math.floor(h/60)}h${String(h%60).padStart(2,'0')}`.replace('h00','h');
+ el.innerHTML=`<small>Hoje · ${dia.w} ${dia.n}/01</small><h3>${dia.t}</h3>${nx?`<div class="ag">${nx.h<=hm?'Agora':'Próximo'}: ${f(nx.h)} · ${esc(nx.t)}<em>Fique sempre perto da sua unidade.</em></div>`:`<div class="ag">Fim do dia! Hora de descansar.<em>Bíblia aberta no colchão para a inspeção.</em></div>`}<ul>${dia.i.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+hojeCard();setInterval(hojeCard,60000);
+// avisos (somente leitura)
+const SB={u:'https://seapfulpissjbbftoorj.supabase.co',k:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNlYXBmdWxwaXNzamJiZnRvb3JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MzYxNTgsImV4cCI6MjExMjQxMjE1OH0.peRlcdtP02UsGrYAnRaL2jI-KGsEu8SanKR7H7Yh_68'};
+async function avisos(){let l=ls.get('mac-avisos',[]);
+ try{const r=await fetch(`${SB.u}/rest/v1/campori_avisos?select=texto,autor,criado_em&order=criado_em.desc&limit=5`,{headers:{apikey:SB.k,Authorization:'Bearer '+SB.k}});if(r.ok){l=await r.json();ls.set('mac-avisos',l)}}catch(e){}
+ const el=$('#avs');if(!Array.isArray(l)||!l.length){el.hidden=true;return}
+ el.hidden=false;el.innerHTML='<h3>📣 Avisos da diretoria</h3>'+l.map(a=>`<div><time>${new Date(a.criado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${a.autor?' · '+esc(a.autor):''}</time>${esc(a.texto)}</div>`).join('')}
+avisos();setInterval(avisos,120000);
+renderSelos();
 
 $('#m3o').addEventListener('click',()=>{try{const sh=window.parent;if(sh!==window&&sh.document.getElementById('omega-shell')){sh.postMessage({omega:'fullmap'},location.origin);return}}catch(e){}
  const box=$('#m3');if(!box.firstChild){const f=document.createElement('iframe');f.src='mapa3d.html#full';f.title='Mapa 3D';box.append(f)}box.hidden=false});

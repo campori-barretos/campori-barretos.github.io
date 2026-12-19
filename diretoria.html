@@ -58,12 +58,13 @@ button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:4px;padding-block:8px}
-nav button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;font-weight:700;font-size:12.5px;color:var(--mut);padding:0 1px}
+nav .wrap{display:flex;gap:4px;padding-block:8px;overflow-x:auto;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;min-width:52px;min-height:44px;border:0;border-radius:10px;background:none;font-weight:700;font-size:12.5px;color:var(--mut);padding:0 1px}
 nav button[aria-selected=true]{background:var(--or);color:#111}
 </style>
 <nav><div class="wrap" role="tablist">
   <button role="tab" data-v="agenda" aria-selected="true">Agenda</button>
+  <button role="tab" data-v="equipe">Equipe</button>
   <button role="tab" data-v="prazos">Prazos</button>
   <button role="tab" data-v="servicos">Serviços</button>
   <button role="tab" data-v="clube">Clube</button>
@@ -114,6 +115,61 @@ main{padding:16px 0 40px}
 .hr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .hr b{white-space:nowrap}
 </style>
+<section class="view" id="v-equipe" hidden>
+  <style>
+  .eq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .eq h3{font:800 20px "Saira Condensed",sans-serif;margin:0 0 6px}
+  .eq input,.eq select,.eq textarea{font:inherit;font-size:16px;width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+  .eq textarea{min-height:80px;resize:vertical}
+  .eq .row{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px;margin-top:8px}
+  .eq .b{min-height:44px;border:0;border-radius:10px;background:var(--or);color:#111;font-weight:800;padding:0 14px;margin-top:8px}
+  .eq .b2{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;padding:0 12px;margin:8px 6px 0 0}
+  .eq .msg{font-size:14px;color:var(--mut);margin-top:6px;min-height:20px}
+  .av{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:8px;align-items:flex-start}.av div{flex:1}
+  .av time{display:block;font-size:12px;color:var(--mut);font-weight:700}
+  .av button{flex:none;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:18px}
+  .cg{font:800 18px "Saira Condensed",sans-serif;margin:14px 0 6px;display:flex;justify-content:space-between}
+  .cg small{font:700 13px Inter,sans-serif;color:var(--mut)}
+  .al{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:6px;background:var(--bg);font-weight:700}
+  .al input{width:26px;height:26px;min-height:0;accent-color:#ff6a00;flex:none;margin:0}
+  .al.ok{opacity:.55}.al.f{border-color:#c0392b}
+  .al .x{margin-left:auto;min-width:36px;min-height:36px;border:0;border-radius:8px;background:var(--line);font-weight:800}
+  .tot{background:var(--blk);color:#fff;border-radius:12px;padding:10px 12px;font-weight:800;margin-top:10px}
+  .tot b{color:var(--or);font-size:20px}
+  .es{border-top:1px solid var(--line);padding:10px 0}.es b{display:block;margin-bottom:6px}
+  .es label{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:center;font-size:14px;color:var(--mut);margin-bottom:6px}
+  </style>
+  <h2 class="sec">Equipe</h2>
+
+  <div class="eq">
+    <h3>📣 Avisos para o clube</h3>
+    <p style="margin:0;font-size:14px;color:var(--mut)">O aviso aparece na aba Criançada, no topo de "Os dias", em todos os celulares (precisa de internet).</p>
+    <textarea id="avt" maxlength="280" placeholder="Ex.: Ordem Unida às 10h no B3. Todos de uniforme de campo." aria-label="Texto do aviso"></textarea>
+    <div class="row"><input id="ava" maxlength="30" placeholder="Quem manda (ex.: Jonas)" aria-label="Quem manda"><input id="avc" type="password" inputmode="numeric" placeholder="Código" aria-label="Código da diretoria"></div>
+    <button class="b" id="avs">Enviar aviso</button>
+    <div class="msg" id="avm" role="status"></div>
+    <div id="avl"></div>
+  </div>
+
+  <div class="eq">
+    <h3>✅ Chamada</h3>
+    <p style="margin:0;font-size:14px;color:var(--mut)">Para ônibus, paradas e volta da Arena. Use só o primeiro nome. Fica salvo só neste celular.</p>
+    <div class="row"><input id="cnm" maxlength="24" placeholder="Primeiro nome" aria-label="Primeiro nome"><select id="cun" aria-label="Unidade"><option>Raptors</option><option>Trovão</option><option>Gaviões</option><option>Everest</option><option>Coala</option><option>Panda</option><option>Pantera</option><option>Diretoria</option></select></div>
+    <button class="b" id="cad">Adicionar</button>
+    <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">Colar vários nomes de uma vez</summary><textarea id="cvar" placeholder="Um nome por linha. Vão para a unidade escolhida acima." aria-label="Vários nomes"></textarea><button class="b2" id="cvok">Adicionar todos</button></details>
+    <div class="tot" id="ctot"></div>
+    <div><button class="b2" id="cnova">Nova chamada</button><button class="b2" id="cfal">Ver só quem falta</button></div>
+    <div id="clist"></div>
+  </div>
+
+  <div class="eq">
+    <h3>🍳 Escala do lote e da cozinha</h3>
+    <p style="margin:0;font-size:14px;color:var(--mut)">Escreva a unidade ou os nomes. Fica salvo neste celular; use o botão para mandar no WhatsApp.</p>
+    <div id="esc"></div>
+    <button class="b" id="eszap">Copiar a escala para o WhatsApp</button>
+    <div class="msg" id="esm" role="status"></div>
+  </div>
+</section>
 <section class="view" id="v-prazos" hidden>
   <h2 class="sec">Antes da viagem</h2>
   <div class="list" id="prazos"></div>
@@ -410,13 +466,14 @@ function renderDias(){
 $('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.d;renderDias()});
 
 function renderNow(){
- const t=now(),open=D(12),fim=D(17,'23:59');
+ const t=now(),open=D(12),fim=D(17,'23:59'),saida=new Date('2027-01-11T04:00:00-03:00');
  const all=Object.entries(ev).flatMap(([n,l])=>l.filter(e=>e.h).map(e=>({...e,a:D(n,e.h),b:D(n,e.f||e.h),n:+n})));
  let html,cd=$('#cd');
  if(t<open){
-  const ms=open-t,dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
+  let ms=open-t,dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
   const p=prazos.find(x=>new Date(`${x.d}T${x.h}:00-03:00`)>t);
-  html=`<small>Faltam para abrir os portões</small><b>Ômega começa terça, 12/01, à 0h</b>${p?`<span>Próximo prazo: ${p.x} · ${p.t}</span>`:''}`;
+  const ref=t<saida?saida:open;const ms2=ref-t;dd=Math.floor(ms2/864e5);hh=Math.floor(ms2%864e5/36e5);mm=Math.floor(ms2%36e5/6e4);
+  html=t<saida?`<small>Faltam para a saída da Lapa</small><b>Segunda, 11/01, às 4h · Ômega abre terça, 12/01</b>${p?`<span>Próximo prazo: ${p.x} · ${p.t}</span>`:''}`:`<small>Na estrada! Faltam para abrir os portões</small><b>Ômega começa terça, 12/01, à 0h</b>`;
   cd.hidden=false;cd.innerHTML=[[dd,'dias'],[hh,'horas'],[mm,'min']].map(([v,l])=>`<div><strong>${v}</strong><em>${l}</em></div>`).join('');
  }else if(t>fim){html=`<small>Campori encerrado</small><b>Sempre Desbravador!</b>`;cd.hidden=true}
  else{
@@ -464,6 +521,52 @@ $('#zx').addEventListener('click',()=>{$('#zoom').hidden=true});
 sel=hojeN()&&hojeN()>=12&&hojeN()<=17?hojeN():12;
 renderDias();renderNow();renderPrazos();renderPasta();
 setInterval(()=>{renderNow();renderDias()},60000);
+}
+
+// ===== Equipe =====
+{
+const q=s=>document.querySelector(s);
+const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ex=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+// avisos
+const SB={u:'https://seapfulpissjbbftoorj.supabase.co',k:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNlYXBmdWxwaXNzamJiZnRvb3JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MzYxNTgsImV4cCI6MjExMjQxMjE1OH0.peRlcdtP02UsGrYAnRaL2jI-KGsEu8SanKR7H7Yh_68'};
+const H={apikey:SB.k,Authorization:'Bearer '+SB.k,'Content-Type':'application/json'};
+q('#ava').value=st.get('dir-autor','');
+async function lerAv(){try{const r=await fetch(`${SB.u}/rest/v1/campori_avisos?select=id,texto,autor,criado_em&order=criado_em.desc&limit=20`,{headers:H});if(!r.ok)throw 0;const l=await r.json();
+  q('#avl').innerHTML=l.length?l.map(a=>`<div class="av"><div><time>${new Date(a.criado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${a.autor?' · '+ex(a.autor):''}</time>${ex(a.texto)}</div><button data-del="${a.id}" aria-label="Apagar aviso">🗑</button></div>`).join(''):'<p class="msg">Nenhum aviso ainda.</p>'}
+ catch(e){q('#avl').innerHTML='<p class="msg">Avisos sem conexão agora (ou o banco ainda não foi ativado).</p>'}}
+async function rpc(f,b){const r=await fetch(`${SB.u}/rest/v1/rpc/${f}`,{method:'POST',headers:H,body:JSON.stringify(b)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||'erro');return j}
+q('#avs').addEventListener('click',async()=>{const t=q('#avt').value.trim(),a=q('#ava').value.trim(),c=q('#avc').value.trim();if(!t){q('#avm').textContent='Escreva o aviso.';return}if(!c){q('#avm').textContent='Digite o código da diretoria.';return}
+ st.set('dir-autor',a);q('#avm').textContent='Enviando…';
+ try{await rpc('campori_aviso_enviar',{p_codigo:c,p_texto:t,p_autor:a});q('#avt').value='';q('#avm').textContent='Aviso enviado! ✓';lerAv()}
+ catch(e){q('#avm').textContent=/codigo/i.test(e.message)?'Código errado.':'Não deu para enviar. Confira a internet.'}});
+q('#avl').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const c=q('#avc').value.trim();if(!c){q('#avm').textContent='Digite o código para apagar.';return}
+ if(!confirm('Apagar este aviso para todo mundo?'))return;try{await rpc('campori_aviso_apagar',{p_codigo:c,p_id:+b.dataset.del});lerAv()}catch(e){q('#avm').textContent='Não deu para apagar.'}});
+lerAv();
+// chamada
+let ch=st.get('dir-chamada',{l:[],p:{}}),soF=false;const UN=['Raptors','Trovão','Gaviões','Everest','Coala','Panda','Pantera','Diretoria'];
+const sv=()=>st.set('dir-chamada',ch);
+function add(n,u){n=n.trim().slice(0,24);if(!n)return;ch.l.push({id:'a'+Date.now()+Math.random().toString(36).slice(2,6),n,u})}
+function rc(){const tot=ch.l.length,pr=ch.l.filter(x=>ch.p[x.id]).length;
+ q('#ctot').innerHTML=tot?`<b>${pr}</b> de ${tot} presentes${pr<tot?` · faltam ${tot-pr}`:' · todos aqui! ✓'}`:'Adicione as crianças para fazer a chamada.';
+ q('#cfal').textContent=soF?'Ver todos':'Ver só quem falta';
+ q('#clist').innerHTML=UN.map(u=>{let l=ch.l.filter(x=>x.u===u);if(!l.length)return'';const pu=l.filter(x=>ch.p[x.id]).length;if(soF)l=l.filter(x=>!ch.p[x.id]);
+  return `<div class="cg">${u}<small>${pu}/${pu+l.filter(x=>!ch.p[x.id]).length-(soF?0:0)}</small></div>`+l.sort((a,b)=>a.n.localeCompare(b.n)).map(x=>`<label class="al${ch.p[x.id]?' ok':soF?' f':''}"><input type="checkbox" data-c="${x.id}" ${ch.p[x.id]?'checked':''}><span>${ex(x.n)}</span><button type="button" class="x" data-rm="${x.id}" aria-label="Tirar ${ex(x.n)} da lista">×</button></label>`).join('')}).join('')}
+q('#cad').addEventListener('click',()=>{add(q('#cnm').value,q('#cun').value);q('#cnm').value='';sv();rc();q('#cnm').focus()});
+q('#cnm').addEventListener('keydown',e=>{if(e.key==='Enter')q('#cad').click()});
+q('#cvok').addEventListener('click',()=>{q('#cvar').value.split(/\n+/).forEach(n=>add(n,q('#cun').value));q('#cvar').value='';sv();rc()});
+q('#clist').addEventListener('change',e=>{const id=e.target.dataset.c;if(!id)return;if(e.target.checked)ch.p[id]=1;else delete ch.p[id];sv();rc()});
+q('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;e.preventDefault();const x=ch.l.find(y=>y.id===b.dataset.rm);if(x&&confirm(`Tirar ${x.n} da lista?`)){ch.l=ch.l.filter(y=>y!==x);delete ch.p[x.id];sv();rc()}});
+q('#cnova').addEventListener('click',()=>{if(!ch.l.length||confirm('Começar uma chamada nova? Todos ficam desmarcados.')){ch.p={};soF=false;sv();rc()}});
+q('#cfal').addEventListener('click',()=>{soF=!soF;rc()});
+rc();
+// escala
+const DD=[['12','Ter 12/01'],['13','Qua 13/01'],['14','Qui 14/01'],['15','Sex 15/01'],['16','Sáb 16/01'],['17','Dom 17/01']],TF=['Cozinha','Louça','Água','Limpeza do lote','Guarda à noite'];
+let es=st.get('dir-escala',{});
+q('#esc').innerHTML=DD.map(([d,l])=>`<div class="es"><b>${l}</b>${TF.map((t,i)=>`<label>${t}<input data-e="${d}-${i}" maxlength="60" value="${ex(es[d+'-'+i]||'')}"></label>`).join('')}</div>`).join('');
+q('#esc').addEventListener('input',e=>{const k=e.target.dataset.e;if(!k)return;es[k]=e.target.value;st.set('dir-escala',es)});
+q('#eszap').addEventListener('click',async()=>{const t='*Escala · Excelência no Campori*\n'+DD.map(([d,l])=>{const it=TF.map((f,i)=>es[d+'-'+i]?`${f}: ${es[d+'-'+i]}`:'').filter(Boolean);return it.length?`\n*${l}*\n`+it.join('\n'):''}).join('');
+ try{await navigator.clipboard.writeText(t);q('#esm').textContent='Copiado! Agora é só colar no grupo.'}catch(e){q('#esm').textContent='Não deu para copiar neste aparelho.'}});
 }
 </script>
 </body>

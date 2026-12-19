@@ -73,6 +73,9 @@ addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;
  if(e.data.omega==='fullmap'&&!document.getElementById('fullmap')){const d=document.createElement('div');d.id='fullmap';const f=document.createElement('iframe');f.src='mapa3d.html#full';f.title='Mapa 3D em tela cheia';d.append(f);document.body.append(d);
   try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(_){}}
  if(e.data.omega==='closemap'){document.getElementById('fullmap')?.remove();try{document.fullscreenElement&&document.exitFullscreen()}catch(_){}}});
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{});
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.omega==='offline-ok'){let ja=false;try{ja=localStorage.getItem('omega-off')==='1';localStorage.setItem('omega-off','1')}catch(_){}
+  if(!ja){const t=document.createElement('div');t.setAttribute('role','status');t.textContent='✓ Pronto! O app agora funciona sem internet.';t.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:120;background:#111;color:#ff6a00;border:2px solid #ff6a00;border-radius:14px;padding:12px 18px;font:800 15px Nunito,sans-serif;max-width:90%;text-align:center';document.body.append(t);setTimeout(()=>t.remove(),5000)}}})}}catch(e){}
 (async()=>{try{const d=await window.claude?.use?.('desktop');if(!d||d.fs)return;const st=await d.install?.state?.();const b=document.getElementById('inst');
  if(st==='available'){b.hidden=false;b.onclick=()=>d.install.request()}
  else if(st==='installed'&&d.install.open){b.hidden=false;b.textContent='Abrir';b.onclick=()=>d.install.open()}}catch(e){}})();

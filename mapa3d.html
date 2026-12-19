@@ -422,7 +422,7 @@ function passoBoneco(dt,now){
  const tgt=new THREE.Vector3(bon.position.x+Math.sin(yaw)*camD,camD*.75+6,bon.position.z+Math.cos(yaw)*camD);
  cam.position.lerp(tgt,Math.min(1,dt*6));cam.lookAt(bon.position.x,6,bon.position.z);
  if(cur){const e=cur.r.pts[cur.r.pts.length-1],[ex,ez]=V(e[0],e[1]);const reta=Math.round(Math.hypot(ex-bon.position.x,ez-bon.position.z)/U);const m=seguir?Math.max(reta,Math.round(cur.r.m*(1-seguir.t))):reta;
-  if(m<=8){if(!chegou){chegou=true;info('Chegou!',`Você chegou ${nomeChegou()}. Toque em Sair para voltar ao mapa.`)}}
+  if(m<=8){if(!chegou){chegou=true;let novo=false;try{const S=JSON.parse(localStorage.getItem('mac-selos')||'{}'),k='mapa-'+cur.nome;if(!S[k]){S[k]=Date.now();localStorage.setItem('mac-selos',JSON.stringify(S));novo=true}}catch(e){}info('Chegou!',`Você chegou ${nomeChegou()}.${novo?' 🏅 Ganhou um selo da caça ao tesouro!':''} Toque em Sair para voltar ao mapa.`)}}
   else if(m!==lastF){lastF=m;chegou=false;info('Indo até '+cur.nome,seguir?`Faltam uns ${m} m pelo caminho.`:`Faltam ${m} m em linha reta. Siga a faixa laranja.`)}}
 }
 // início
