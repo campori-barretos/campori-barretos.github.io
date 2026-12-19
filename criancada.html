@@ -645,7 +645,7 @@ async function avisos(){let l=ls.get('mac-avisos',[]);
  try{const r=await fetch(`${SB.u}/rest/v1/campori_avisos?select=texto,autor,criado_em&order=criado_em.desc&limit=5`,{headers:{apikey:SB.k,Authorization:'Bearer '+SB.k}});if(r.ok){l=await r.json();ls.set('mac-avisos',l)}}catch(e){}
  const el=$('#avs');if(!Array.isArray(l)||!l.length){el.hidden=true;return}
  el.hidden=false;el.innerHTML='<h3>📣 Avisos da diretoria</h3>'+l.map(a=>`<div><time>${new Date(a.criado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${a.autor?' · '+esc(a.autor):''}</time>${esc(a.texto)}</div>`).join('')}
-avisos();setInterval(avisos,120000);
+avisos();setInterval(avisos,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)avisos()});addEventListener('online',avisos);
 renderSelos();
 
 $('#m3o').addEventListener('click',()=>{try{const sh=window.parent;if(sh!==window&&sh.document.getElementById('omega-shell')){sh.postMessage({omega:'fullmap'},location.origin);return}}catch(e){}
