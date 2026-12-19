@@ -152,6 +152,15 @@ main{padding:16px 0 40px}
   </div>
 
   <div class="eq">
+    <h3>🪪 Cadastros da criançada</h3>
+    <p style="margin:0;font-size:14px;color:var(--mut)">Quem se cadastrou na aba Eu ⭐ da Criançada. Precisa de internet e do código da diretoria.</p>
+    <div class="row"><input id="cdc" type="password" inputmode="numeric" placeholder="Código" aria-label="Código da diretoria"><button class="b" id="cdv" style="margin-top:0">Ver cadastros</button></div>
+    <div class="msg" id="cdm" role="status"></div>
+    <div id="cdl"></div>
+    <button class="b2" id="cdch" hidden>Usar esta lista na chamada</button>
+  </div>
+
+  <div class="eq">
     <h3>✅ Chamada</h3>
     <p style="margin:0;font-size:14px;color:var(--mut)">Para ônibus, paradas e volta da Arena. Use só o primeiro nome. Fica salvo só neste celular.</p>
     <div class="row"><input id="cnm" maxlength="24" placeholder="Primeiro nome" aria-label="Primeiro nome"><select id="cun" aria-label="Unidade"><option>Raptors</option><option>Trovão</option><option>Gaviões</option><option>Everest</option><option>Coala</option><option>Panda</option><option>Pantera</option><option>Diretoria</option></select></div>
@@ -543,6 +552,23 @@ q('#avs').addEventListener('click',async()=>{const t=q('#avt').value.trim(),a=q(
 q('#avl').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const c=q('#avc').value.trim();if(!c){q('#avm').textContent='Digite o código para apagar.';return}
  if(!confirm('Apagar este aviso para todo mundo?'))return;try{await rpc('campori_aviso_apagar',{p_codigo:c,p_id:+b.dataset.del});lerAv()}catch(e){q('#avm').textContent='Não deu para apagar.'}});
 lerAv();
+// cadastros
+let cads=[];
+const FIC={'Capitão':'⭐ Capitão','Conselheiro':'🧭 Conselheiro','Desbravador':'','Diretoria':'Diretoria'};
+async function lerCad(){const c=q('#cdc').value.trim()||q('#avc').value.trim();if(!c){q('#cdm').textContent='Digite o código da diretoria.';return}
+ q('#cdm').textContent='Carregando…';
+ try{cads=await rpc('campori_cadastros_ler',{p_codigo:c});st.set('dir-cads',cads);mostraCad(c)}
+ catch(e){const l=st.get('dir-cads',null);if(/codigo/i.test(e.message)){q('#cdm').textContent='Código errado.';return}
+  if(l){cads=l;mostraCad(c,true)}else q('#cdm').textContent='Sem conexão (ou o banco ainda não foi ativado).'}}
+function mostraCad(c,velho){const U=['Raptors','Trovão','Gaviões','Everest','Coala','Panda','Pantera','Diretoria'];
+ q('#cdm').textContent=`${cads.length} cadastro${cads.length===1?'':'s'}${velho?' · lista salva da última vez (sem internet)':''}`;
+ q('#cdl').innerHTML=U.map(u=>{const l=cads.filter(x=>x.unidade===u);if(!l.length)return'';
+  return `<div class="cg">${u}<small>${l.length}</small></div>`+l.map(x=>`<div class="al"><span style="flex:1">${ex(x.nome)}${FIC[x.funcao]?` <small style="color:var(--ord);font-weight:800">${FIC[x.funcao]}</small>`:''}${x.conselheiro?`<small style="display:block;color:var(--mut);font-weight:600">Conselheiro: ${ex(x.conselheiro)}</small>`:''}</span><button type="button" class="x" data-cdel="${ex(x.aparelho)}" aria-label="Apagar cadastro de ${ex(x.nome)}">×</button></div>`).join('')}).join('');
+ q('#cdch').hidden=!cads.length}
+q('#cdv').addEventListener('click',lerCad);
+q('#cdl').addEventListener('click',async e=>{const b=e.target.closest('[data-cdel]');if(!b)return;const x=cads.find(y=>y.aparelho===b.dataset.cdel);
+ if(!x||!confirm(`Apagar o cadastro de ${x.nome}?`))return;const c=q('#cdc').value.trim()||q('#avc').value.trim();
+ try{await rpc('campori_cadastro_apagar',{p_codigo:c,p_aparelho:x.aparelho});lerCad()}catch(e){q('#cdm').textContent='Não deu para apagar.'}});
 // chamada
 let ch=st.get('dir-chamada',{l:[],p:{}}),soF=false;const UN=['Raptors','Trovão','Gaviões','Everest','Coala','Panda','Pantera','Diretoria'];
 const sv=()=>st.set('dir-chamada',ch);
@@ -554,6 +580,7 @@ function rc(){const tot=ch.l.length,pr=ch.l.filter(x=>ch.p[x.id]).length;
   return `<div class="cg">${u}<small>${pu}/${pu+l.filter(x=>!ch.p[x.id]).length-(soF?0:0)}</small></div>`+l.sort((a,b)=>a.n.localeCompare(b.n)).map(x=>`<label class="al${ch.p[x.id]?' ok':soF?' f':''}"><input type="checkbox" data-c="${x.id}" ${ch.p[x.id]?'checked':''}><span>${ex(x.n)}</span><button type="button" class="x" data-rm="${x.id}" aria-label="Tirar ${ex(x.n)} da lista">×</button></label>`).join('')}).join('')}
 q('#cad').addEventListener('click',()=>{add(q('#cnm').value,q('#cun').value);q('#cnm').value='';sv();rc();q('#cnm').focus()});
 q('#cnm').addEventListener('keydown',e=>{if(e.key==='Enter')q('#cad').click()});
+q('#cdch').addEventListener('click',()=>{let n=0;cads.forEach(x=>{const pn=x.nome.trim().split(/\s+/)[0];if(!ch.l.some(y=>y.u===x.unidade&&y.n.toLowerCase()===pn.toLowerCase())){add(pn,x.unidade);n++}});sv();rc();q('#cdm').textContent=`${n} nome${n===1?'':'s'} novo${n===1?'':'s'} na chamada (só o primeiro nome).`});
 q('#cvok').addEventListener('click',()=>{q('#cvar').value.split(/\n+/).forEach(n=>add(n,q('#cun').value));q('#cvar').value='';sv();rc()});
 q('#clist').addEventListener('change',e=>{const id=e.target.dataset.c;if(!id)return;if(e.target.checked)ch.p[id]=1;else delete ch.p[id];sv();rc()});
 q('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;e.preventDefault();const x=ch.l.find(y=>y.id===b.dataset.rm);if(x&&confirm(`Tirar ${x.n} da lista?`)){ch.l=ch.l.filter(y=>y!==x);delete ch.p[x.id];sv();rc()}});
